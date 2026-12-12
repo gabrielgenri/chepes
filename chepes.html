@@ -1,711 +1,1612 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="Directorio interactivo de medios de comunicación, radios, streaming, periodistas e influencers de Chepes, La Rioja." />
-  <title>Directorio de Medios y Comunicadores — Chepes, La Rioja</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="description" content="Periferias — Directorio interactivo de medios de comunicación, radios, streaming, periodistas e influencers de Chepes, La Rioja." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Periferias" />
+  <title>Periferias — Medios y Comunicadores de Chepes, La Rioja</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+
   <style>
+    /* ==========================================================================
+       VARIABLES DE DISEÑO EN ESCALA DE GRISES (MODO OSCURO POR DEFECTO / CLARO)
+       ========================================================================== */
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --danger: #dc2626;
-      --warning: #f59e0b;
-      --badge-bg: #eff6ff;
-      --badge-text: #1e40af;
-      --radius: 12px;
-      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      --bg-app: #f4f4f5;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #fafafa;
+      --bg-elevated: #e4e4e7;
+      --border-color: #d4d4d8;
+      --border-strong: #a1a1aa;
+      --text-primary: #111111;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #111111;
+      --accent-contrast: #ffffff;
+      --accent-hover: #27272a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    [data-theme="dark"] {
+      --bg-app: #09090b;
+      --bg-surface: #111111;
+      --bg-surface-alt: #18181b;
+      --bg-elevated: #27272a;
+      --border-color: #27272a;
+      --border-strong: #3f3f46;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #ffffff;
+      --accent-contrast: #111111;
+      --accent-hover: #e4e4e7;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.75);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
       line-height: 1.5;
-      padding-bottom: 4rem;
+      transition: background-color var(--transition), color var(--transition);
+      padding-bottom: 4.5rem;
     }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.26s ease forwards;
+    }
+
+    /* ==========================================================================
+       HEADER SUPERIOR
+       ========================================================================== */
     header {
-      background: #0f172a;
-      color: #fff;
-      padding: 1.5rem 1rem;
-      border-bottom: 4px solid var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
     }
-    .container {
-      max-width: 1180px;
+
+    .header-inner {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 1rem;
-    }
-    .header-top {
+      padding: 0.9rem 1rem;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    header h1 { font-size: 1.5rem; font-weight: 700; }
-    header p { color: #cbd5e1; font-size: 0.92rem; margin-top: 0.25rem; }
-    .pwa-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(255,255,255,0.1);
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      color: #93c5fd;
-    }
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      margin: 1.25rem auto;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
       gap: 0.85rem;
     }
-    .toolbar-row {
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      background: #111111;
+    }
+
+    .brand-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .header-controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pwa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .pwa-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       BOTONES E INPUTS
+       ========================================================================== */
+    button, .btn {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      padding: 0.48rem 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    button:hover, .btn:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    button:active, .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      color: var(--accent-contrast);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .btn-icon {
+      padding: 0.42rem;
+      width: 34px;
+      height: 34px;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       CONTENEDOR PRINCIPAL Y BARRA DE FILTROS
+       ========================================================================== */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
       align-items: center;
       justify-content: space-between;
     }
-    .search-box {
-      flex: 1 1 260px;
-      padding: 0.55rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 250px;
     }
-    .filters {
+
+    .search-wrap svg {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    input[type="text"], input[type="tel"], input[type="url"], select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface-alt);
+      color: var(--text-primary);
+      transition: border-color var(--transition);
+    }
+
+    .search-wrap input {
+      padding-left: 2.2rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--text-primary);
+    }
+
+    .right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .right-controls select {
+      width: auto;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 0.36rem 0.65rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      border-radius: 6px;
+    }
+
+    .segmented button.active {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    /* Pills de Categorías */
+    .category-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
     }
-    button {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0.45rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: all 0.15s ease;
+
+    .pill-btn {
+      border-radius: 999px;
+      padding: 0.34rem 0.78rem;
+      font-size: 0.78rem;
+      background-color: var(--bg-surface-alt);
+      color: var(--text-secondary);
     }
-    button:hover { background: #f1f5f9; }
-    button.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+
+    .pill-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
     }
-    button.btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    button.btn-primary:hover { background: var(--primary-hover); }
-    button.btn-danger {
-      color: var(--danger);
-      border-color: #fecaca;
-    }
-    button.btn-danger:hover { background: #fef2f2; }
-    .stats-bar {
+
+    /* Barra de herramientas de datos y contador */
+    .sub-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
-      gap: 0.5rem;
+      gap: 0.6rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
     }
-    /* Grid View */
-    .grid {
+
+    .io-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    /* ==========================================================================
+       VISTA DE TARJETAS
+       ========================================================================== */
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 1rem;
     }
+
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.15rem;
-      box-shadow: var(--shadow);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
-    .card-header {
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 0.5rem;
     }
+
     .badge {
       display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       padding: 0.2rem 0.55rem;
-      border-radius: 6px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
     }
+
+    .card-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-top: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .card-platform {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+
     .fav-btn {
       background: transparent;
-      border: none;
-      font-size: 1.25rem;
-      padding: 0 0.25rem;
-      color: #94a3b8;
+      border: 1px solid transparent;
+      padding: 0.35rem;
+      border-radius: 50%;
+      color: var(--text-muted);
     }
-    .fav-btn.is-fav { color: var(--warning); }
-    .card h3 { font-size: 1.1rem; margin-top: 0.25rem; }
-    .card p { font-size: 0.88rem; color: var(--muted); }
-    .meta {
-      font-size: 0.82rem;
-      color: #334155;
-      background: #f8fafc;
-      padding: 0.5rem 0.65rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+
+    .fav-btn:hover {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
     }
+
+    .fav-btn.is-fav {
+      color: var(--text-primary);
+    }
+
+    .fav-btn.is-fav svg {
+      fill: currentColor;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.75rem;
+    }
+
+    .meta-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .meta-line strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .card-staff {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.4rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border);
-      justify-content: space-between;
-      align-items: center;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-color);
     }
-    .link-btn {
-      display: inline-block;
-      text-decoration: none;
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .link-btn:hover { background: #dbeafe; }
-    /* Table View */
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+
+    /* ==========================================================================
+       VISTA DE TABLA
+       ========================================================================== */
+    .table-container {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
       overflow-x: auto;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       text-align: left;
     }
+
     th, td {
-      padding: 0.75rem 0.85rem;
-      border-bottom: 1px solid var(--border);
+      padding: 0.72rem 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
     }
+
     th {
-      background: #f1f5f9;
-      font-weight: 600;
-      color: #334155;
+      background-color: var(--bg-surface-alt);
+      font-weight: 700;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      user-select: none;
     }
-    tr:hover td { background: #f8fafc; }
-    /* Modal */
+
+    th.sortable {
+      cursor: pointer;
+    }
+
+    th.sortable:hover {
+      color: var(--text-primary);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: var(--bg-surface-alt);
+    }
+
+    .table-actions {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.3rem;
+    }
+
+    /* ==========================================================================
+       ESTADO VACÍO Y MODAL CRUD
+       ========================================================================== */
+    .empty-box {
+      text-align: center;
+      padding: 3rem 1rem;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background-color: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 50;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      z-index: 50;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: var(--radius);
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 500px;
-      padding: 1.5rem;
-      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      animation: modalPop 0.2s ease forwards;
     }
-    .modal h2 { font-size: 1.2rem; margin-bottom: 1rem; }
-    .form-group { margin-bottom: 0.85rem; }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
     .form-group label {
-      display: block;
-      font-size: 0.83rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      margin-bottom: 0.25rem;
+      color: var(--text-secondary);
     }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 0.5rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-family: inherit;
-    }
-    .modal-footer {
+
+    .modal-foot {
       display: flex;
       justify-content: flex-end;
       gap: 0.5rem;
-      margin-top: 1.25rem;
+      margin-top: 1.2rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-color);
     }
-    .hidden { display: none !important; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .right-controls { width: 100%; }
+      .right-controls select { flex: 1 1 auto; }
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="container header-top">
-      <div>
-        <h1>Medios y Comunicadores — Chepes, La Rioja</h1>
-        <p>Departamento Rosario Vera Peñaloza • Directorio interactivo (SPA + PWA Offline)</p>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 192 192">
+            <rect width="192" height="192" rx="36" fill="#111111"/>
+            <circle cx="96" cy="96" r="52" fill="none" stroke="#d4d4d4" stroke-width="12"/>
+            <circle cx="96" cy="96" r="22" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Periferias — Medios y Comunicadores de Chepes</h1>
+          <p>Departamento Rosario Vera Peñaloza, La Rioja • Directorio PWA</p>
+        </div>
       </div>
-      <div class="header-actions" style="display:flex; gap:0.5rem; align-items:center;">
-        <span class="pwa-status" id="pwaStatus">● PWA Lista Offline</span>
-        <button id="installPwaBtn" class="btn-primary hidden">Instalar App</button>
+
+      <div class="header-controls">
+        <span class="pwa-pill" id="pwa-status"><span class="pwa-dot"></span> PWA Lista Offline</span>
+
+        <button type="button" id="btn-theme" title="Alternar modo claro/oscuro">
+          <span id="theme-label">◐ Modo Claro</span>
+        </button>
+
+        <button type="button" id="btn-install" style="display:none;">
+          Instalar App
+        </button>
+
+        <button type="button" id="btn-add" class="btn-primary">
+          + Agregar Medio
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="toolbar">
-      <div class="toolbar-row">
-        <input type="search" id="searchInput" class="search-box" placeholder="Buscar por nombre, periodista, frecuencia, red o enfoque..." />
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <button id="favFilterBtn" title="Ver solo favoritos">★ Favoritos (<span id="favCount">0</span>)</button>
-          <button id="viewCardsBtn" class="active">Tarjetas</button>
-          <button id="viewTableBtn">Tabla</button>
-          <button id="addBtn" class="btn-primary">+ Nuevo Registro</button>
+  <main>
+    <section class="panel" aria-label="Controles y filtros">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="Buscar por nombre, frecuencia, contacto, tarifa o enfoque..." />
+        </div>
+
+        <div class="right-controls">
+          <select id="sort-select" aria-label="Ordenar registros">
+            <option value="default">Orden: Predeterminado</option>
+            <option value="name-asc">Orden: Nombre (A → Z)</option>
+            <option value="name-desc">Orden: Nombre (Z → A)</option>
+            <option value="cat-asc">Orden: Categoría (A → Z)</option>
+            <option value="cat-desc">Orden: Categoría (Z → A)</option>
+          </select>
+
+          <button type="button" id="btn-fav-filter" aria-pressed="false">
+            ★ Favoritos (<span id="fav-count">0</span>)
+          </button>
+
+          <div class="segmented" role="group" aria-label="Cambiar vista">
+            <button type="button" id="btn-view-cards" class="active">Tarjetas</button>
+            <button type="button" id="btn-view-table">Tabla</button>
+          </div>
         </div>
       </div>
 
-      <div class="toolbar-row">
-        <div class="filters" id="categoryFilters">
-          <button class="active" data-cat="Todos">Todos</button>
-          <button data-cat="Portal Digital">Portales Digitales</button>
-          <button data-cat="Radio FM / Web">Radios FM / Web</button>
-          <button data-cat="Streaming / TV">Streaming y TV</button>
-          <button data-cat="Periodista / Corresponsal">Periodistas</button>
-          <button data-cat="Creador / Influencer">Creadores / Influencers</button>
+      <div class="category-pills" id="category-pills" role="tablist" aria-label="Categorías">
+        <button type="button" class="pill-btn active" data-cat="Todos">Todos</button>
+        <button type="button" class="pill-btn" data-cat="Portales Digitales">Portales Digitales</button>
+        <button type="button" class="pill-btn" data-cat="Radios FM / Web">Radios FM / Web</button>
+        <button type="button" class="pill-btn" data-cat="Streaming y TV">Streaming y TV</button>
+        <button type="button" class="pill-btn" data-cat="Periodistas">Periodistas</button>
+        <button type="button" class="pill-btn" data-cat="Creadores / Influencers">Creadores / Influencers</button>
+      </div>
+
+      <div class="sub-bar">
+        <div>
+          <strong id="counter-text">Mostrando 0 registros</strong>
+          <span> • Almacenamiento local activo • Carga masiva JSON/CSV</span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <button id="exportJsonBtn">Exportar JSON</button>
-          <button id="exportCsvBtn">Exportar CSV</button>
-          <button id="resetDataBtn" class="btn-danger" title="Restaurar datos originales">Restaurar</button>
+
+        <div class="io-buttons">
+          <button type="button" class="btn-sm" id="btn-import">↑ Importar</button>
+          <button type="button" class="btn-sm" id="btn-export-json">↓ JSON</button>
+          <button type="button" class="btn-sm" id="btn-export-csv">↓ CSV</button>
+          <button type="button" class="btn-sm" id="btn-restore">Restaurar</button>
+          <input type="file" id="file-input" accept=".json,.csv" style="display:none;" />
         </div>
       </div>
     </section>
 
-    <div class="stats-bar">
-      <span id="resultsCount">Mostrando 0 registros</span>
-      <span>Los cambios y favoritos se guardan automáticamente en este navegador (LocalStorage)</span>
-    </div>
-
-    <div id="cardsContainer" class="grid"></div>
-
-    <div id="tableContainer" class="table-wrap hidden">
-      <table>
-        <thead>
-          <tr>
-            <th>Fav</th>
-            <th>Nombre</th>
-            <th>Categoría</th>
-            <th>Plataforma / Frecuencia</th>
-            <th>Enfoque</th>
-            <th>Enlace</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
+    <section id="directory-view" aria-live="polite"></section>
   </main>
 
-  <!-- Modal CRUD -->
-  <div id="crudModal" class="modal-backdrop">
-    <div class="modal">
-      <h2 id="modalTitle">Agregar Medio o Perfil</h2>
-      <form id="crudForm">
-        <input type="hidden" id="entryId" />
-        <div class="form-group">
-          <label for="entryName">Nombre del medio, periodista o influencer *</label>
-          <input type="text" id="entryName" required placeholder="Ej: Radio Metro Chepes" />
+  <div class="modal-backdrop" id="crud-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-heading">Agregar Nuevo Medio o Perfil</h2>
+        <button type="button" class="btn-icon" id="btn-close-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="media-form">
+        <input type="hidden" id="f-id" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="f-name">Nombre del medio, periodista o influencer *</label>
+            <input type="text" id="f-name" required placeholder="Ej. Radio Orión FM 88.7" />
+          </div>
+
+          <div class="form-group">
+            <label for="f-category">Categoría *</label>
+            <select id="f-category" required>
+              <option value="Portal Digital">Portal Digital</option>
+              <option value="Radio FM / Web">Radio FM / Web</option>
+              <option value="Streaming / TV">Streaming / TV</option>
+              <option value="Periodista / Corresponsal">Periodista / Corresponsal</option>
+              <option value="Creador / Influencer">Creador / Influencer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="f-platform">Plataforma / Frecuencia / App *</label>
+            <input type="text" id="f-platform" required placeholder="Ej. FM 88.7 MHz / Web / Instagram" />
+          </div>
+
+          <div class="form-group">
+            <label for="f-phone">Teléfono / WhatsApp (solo números o con código)</label>
+            <input type="tel" id="f-phone" placeholder="Ej. +54 9 3821 420100" />
+          </div>
+
+          <div class="form-group">
+            <label for="f-address">Dirección / Ubicación</label>
+            <input type="text" id="f-address" placeholder="Ej. Centro, Chepes, La Rioja" />
+          </div>
+
+          <div class="form-group">
+            <label for="f-rate">Tarifa / Pauta Publicitaria</label>
+            <input type="text" id="f-rate" placeholder="Ej. Consultar pauta mensual" />
+          </div>
+
+          <div class="form-group">
+            <label for="f-url">URL o Enlace directo</label>
+            <input type="url" id="f-url" placeholder="https://..." />
+          </div>
+
+          <div class="form-group full">
+            <label for="f-focus">Enfoque, Programación o Staff *</label>
+            <textarea id="f-focus" rows="3" required placeholder="Descripción de programas, cobertura territorial, periodistas o audiencia..."></textarea>
+          </div>
         </div>
-        <div class="form-group">
-          <label for="entryCategory">Categoría *</label>
-          <select id="entryCategory" required>
-            <option value="Portal Digital">Portal Digital</option>
-            <option value="Radio FM / Web">Radio FM / Web</option>
-            <option value="Streaming / TV">Streaming / TV</option>
-            <option value="Periodista / Corresponsal">Periodista / Corresponsal</option>
-            <option value="Creador / Influencer">Creador / Influencer</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="entryPlatform">Plataforma, Frecuencia o Usuario *</label>
-          <input type="text" id="entryPlatform" required placeholder="Ej: 91.9 FM / @usuario / Web" />
-        </div>
-        <div class="form-group">
-          <label for="entryUrl">URL o Enlace directo</label>
-          <input type="url" id="entryUrl" placeholder="https://..." />
-        </div>
-        <div class="form-group">
-          <label for="entryFocus">Enfoque o Descripción *</label>
-          <textarea id="entryFocus" rows="3" required placeholder="Descripción breve de cobertura o temática"></textarea>
-        </div>
-        <div class="modal-footer">
-          <button type="button" id="cancelModalBtn">Cancelar</button>
-          <button type="submit" class="btn-primary">Guardar</button>
+
+        <div class="modal-foot">
+          <button type="button" id="btn-cancel-modal">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Registro</button>
         </div>
       </form>
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const INITIAL_DATA = [
-      { id: 1, name: "El Cronista Chepes", category: "Portal Digital", platform: "Web y Facebook", url: "https://elcronistachepes.com.ar/", focus: "Diario digital de los Llanos Riojanos: política, policiales, obras y alertas viales." },
-      { id: 2, name: "TVOCHO (Sección Chepes)", category: "Portal Digital", platform: "tvocho.ar", url: "https://tvocho.ar/", focus: "Cobertura provincial y noticias en vivo del Departamento Rosario Vera Peñaloza." },
-      { id: 3, name: "Ámbito Noticias Chepes", category: "Portal Digital", platform: "Instagram (@ambito_noticias_chepes) y FB", url: "https://www.instagram.com/ambito_noticias_chepes/", focus: "Medio nativo digital enfocado en información al instante, policiales y reclamos vecinales." },
-      { id: 4, name: "CRV Noticias", category: "Portal Digital", platform: "Facebook Oficial", url: "https://www.facebook.com/CRVNoticias/", focus: "Actualidad departamental, alertas meteorológicas y cobertura comunitaria." },
-      { id: 5, name: "Radio Metro Chepes", category: "Radio FM / Web", platform: "FM, Web y Radio Metro TV", url: "https://www.radiometrochepes.com.ar/", focus: "Entrevistas políticas diarias (Mañanas de Metro), actualidad y transmisión audiovisual." },
-      { id: 6, name: "Radio del Sur 91.9 FM", category: "Radio FM / Web", platform: "91.9 / 91.5 FM y Streaming Web", url: "https://www.radiodelsur919.com.ar/", focus: "Emisora histórica del sur riojano con noticias, exteriores en vivo, campo y folklore." },
-      { id: 7, name: "FM La Tusca", category: "Radio FM / Web", platform: "Radio Comunitaria y Web", url: "https://radiolatusca.wordpress.com/", focus: "Comunicación popular, alternativa y articulación con organizaciones sociales." },
-      { id: 8, name: "FM Imagen 89.7", category: "Radio FM / Web", platform: "89.7 MHz / Online Radio Box", url: "https://onlineradiobox.com/ar/imagen897/", focus: "Programación musical, entretenimiento e información local." },
-      { id: 9, name: "Radio María Chepes", category: "Radio FM / Web", platform: "98.9 MHz", url: "https://radiomaria.org.ar/frecuencias/chepes/", focus: "Repetidora local de programación religiosa, educativa y comunitaria." },
-      { id: 10, name: "Magma Stream", category: "Streaming / TV", platform: "YouTube (@MAGMASTREAM) y Facebook", url: "https://www.youtube.com/@MAGMASTREAM", focus: "Primer canal de streaming de Chepes (Stream House) con creadores y entrevistas." },
-      { id: 11, name: "Canal 5 TV Chepes", category: "Streaming / TV", platform: "canal5tvchepes.com.ar", url: "https://canal5tvchepes.com.ar/", focus: "Señal de televisión local por internet con programación generalista y eventos." },
-      { id: 12, name: "Chepes RVP Audiovisual", category: "Streaming / TV", platform: "YouTube (Chepes RVP)", url: "https://www.youtube.com/channel/UC3FtFTr_IhheTSwmVefWwWw", focus: "Registro audiovisual de actos institucionales, cultura y acontecimientos locales." },
-      { id: 13, name: "Raúl Peñaloza", category: "Periodista / Corresponsal", platform: "Corresponsal Multiplataforma Fénix", url: "https://www.fenix951.com.ar/", focus: "Móvil y crónicas diarias desde Chepes sobre clima, política y actualidad para toda la provincia." },
-      { id: 14, name: "Horacio 'Archí' Torres", category: "Periodista / Corresponsal", platform: "Medios locales y regionales", url: "", focus: "Periodista y comunicador social con amplia trayectoria en coberturas de Chepes." },
-      { id: 15, name: "César Casco", category: "Periodista / Corresponsal", platform: "Periodismo Deportivo", url: "", focus: "Periodista oriundo de Chepes especializado en deportes provinciales y coberturas nacionales." },
-      { id: 16, name: "Conociendo Chepes", category: "Creador / Influencer", platform: "Instagram y TikTok (@conociendo.chepes)", url: "https://www.instagram.com/", focus: "Difusión turística, paisajes, historia urbana e identidad cultural chepeña." }
+    /* ==========================================================================
+       1. DATOS INICIALES PRECARGADOS (MEDIOS VERIFICADOS DE CHEPES, LA RIOJA)
+       ========================================================================== */
+    const DEFAULT_RECORDS = [
+      {
+        id: "chepes-orion-887",
+        name: "Radio Orión FM 88.7",
+        category: "Radio FM / Web",
+        platform: "FM 88.7 MHz • Streaming Web • Orion Media",
+        phone: "+54 3821 421019",
+        address: "Av. 9 de Julio 757, Chepes, La Rioja",
+        rate: "Consultar pauta comercial / Auspicio de programas",
+        url: "https://www.orionfmchepes.com.ar/",
+        focus: "Emisora fundada en mayo de 1989. Programas: Mañanas de Radio, Informe Orión, InfoRadio, Volviendo a Casa. Staff: Dagma Montivero, Marcelo Albornoz, Isabel Carrizo, Aldo Endrizzi.",
+        favorite: true
+      },
+      {
+        id: "chepes-delsur-919",
+        name: "Radio del Sur 91.9 FM",
+        category: "Radio FM / Web",
+        platform: "FM 91.9 / 91.5 MHz • Streaming Online (LRN386)",
+        phone: "+54 9 3821 457272",
+        address: "Av. San Martín (RN 141) 1042, Chepes, La Rioja",
+        rate: "Consultar publicidad y avisos comerciales",
+        url: "https://www.radiodelsur919.com.ar/",
+        focus: "Transmisión 24 horas en los Llanos riojanos con noticias locales, campo, folklore, deportes y transmisiones en vivo.",
+        favorite: true
+      },
+      {
+        id: "chepes-delsol-999",
+        name: "FM del Sol 99.9 MHz",
+        category: "Radio FM / Web",
+        platform: "FM 99.9 MHz • App Android • Facebook Live",
+        phone: "+54 9 3821 404840",
+        address: "9 de Julio, Chepes Viejo, Chepes, La Rioja",
+        rate: "Consultar pauta en radio y portal web",
+        url: "https://fmdelsolchepes.com.ar/",
+        focus: "Integrante de Cadena del Sol (fundada en 2010). Noticias locales, provinciales, policiales, deportes y entretenimiento.",
+        favorite: false
+      },
+      {
+        id: "chepes-metro-1077",
+        name: "Radio Metro 107.7 FM / Radio Metro TV",
+        category: "Radio FM / Web",
+        platform: "FM 107.7 MHz • Radio Metro TV • App / Web",
+        phone: "+54 380 4524639",
+        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
+        rate: "Consultar pauta multimedio (FM + TV + Web)",
+        url: "https://www.radiometrochepes.com.ar/",
+        focus: "Multimedio digital del sur de La Rioja. Programas en vivo como Mañanas de Metro, noticias locales, regionales y cobertura policial.",
+        favorite: true
+      },
+      {
+        id: "chepes-imagen-897",
+        name: "Radio Imagen 89.7 FM",
+        category: "Radio FM / Web",
+        platform: "FM 89.7 MHz • App Android • Streaming SSL",
+        phone: "+54 380 4294573",
+        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
+        rate: "Consultar pauta publicitaria",
+        url: "https://radioimagenchepes.com.ar/",
+        focus: "Creada en 1993 por Medios Imagen. Actualidad social, política, económica y bloque deportivo Sintonizate (conducción Diego Carrizo).",
+        favorite: false
+      },
+      {
+        id: "chepes-activa-1007",
+        name: "Radio Activa 100.7 Chepes",
+        category: "Radio FM / Web",
+        platform: "FM 100.7 MHz • App Android • Facebook / Instagram",
+        phone: "+54 3821 452015",
+        address: "Av. San Martín 302, Chepes, La Rioja",
+        rate: "Consultar espacios comerciales y sorteos",
+        url: "https://www.instagram.com/radioactiva100.7chepes/",
+        focus: "Medio radial y productora audiovisual de Rosario Vera Peñaloza. Cobertura deportiva (fútbol, pádel, ciclismo, newcom) y programas como Dale Play.",
+        favorite: false
+      },
+      {
+        id: "chepes-cronista",
+        name: "El Cronista Chepes",
+        category: "Portal Digital",
+        platform: "Diario Digital Web • Facebook (@ElCronistaChepes)",
+        phone: "",
+        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
+        rate: "Consultar banners web y publicaciones",
+        url: "https://elcronistachepes.com.ar/",
+        focus: "Portal digital de noticias de Chepes y los Llanos Riojanos. Actualidad local, regional, policial, institucional y cultura.",
+        favorite: true
+      },
+      {
+        id: "chepes-canal5",
+        name: "Canal 5 TV Chepes",
+        category: "Streaming / TV",
+        platform: "TV Online • YouTube • Facebook Live",
+        phone: "",
+        address: "Chepes, La Rioja, Argentina",
+        rate: "Consultar spots audiovisuales",
+        url: "https://canal5tvchepes.com.ar/",
+        focus: "Canal de televisión online local de Chepes con programación comunitaria, eventos y transmisiones en directo.",
+        favorite: false
+      }
     ];
 
-    const STORAGE_KEY = "chepes_medios_spa_v1";
-    const FAVS_KEY = "chepes_medios_favs_v1";
+    /* Mapeo entre pestañas de filtro y valores de categoría */
+    const CATEGORY_FILTER_MAP = {
+      "Todos": null,
+      "Portales Digitales": ["Portal Digital", "Portales Digitales"],
+      "Radios FM / Web": ["Radio FM / Web", "Radios FM / Web"],
+      "Streaming y TV": ["Streaming / TV", "Streaming y TV"],
+      "Periodistas": ["Periodista / Corresponsal", "Periodistas"],
+      "Creadores / Influencers": ["Creador / Influencer", "Creadores / Influencers"]
+    };
 
-    let items = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...INITIAL_DATA];
-    let favorites = new Set(JSON.parse(localStorage.getItem(FAVS_KEY)) || []);
-    let currentCategory = "Todos";
-    let onlyFavorites = false;
-    let currentView = "cards";
+    const STORAGE_KEY = "periferias_chepes_directory_v5";
+    const THEME_KEY = "periferias_chepes_theme_v5";
 
-    const cardsContainer = document.getElementById("cardsContainer");
-    const tableContainer = document.getElementById("tableContainer");
-    const tableBody = document.getElementById("tableBody");
-    const searchInput = document.getElementById("searchInput");
-    const resultsCount = document.getElementById("resultsCount");
-    const favCount = document.getElementById("favCount");
-    const favFilterBtn = document.getElementById("favFilterBtn");
+    let appState = {
+      records: [],
+      search: "",
+      categoryTab: "Todos",
+      sort: "default",
+      onlyFavs: false,
+      view: "cards"
+    };
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      localStorage.setItem(FAVS_KEY, JSON.stringify([...favorites]));
-      favCount.textContent = favorites.size;
+    /* ==========================================================================
+       2. ALMACENAMIENTO LOCAL Y UTILIDADES
+       ========================================================================== */
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            appState.records = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.error("Error cargando localStorage:", err);
+      }
+      appState.records = structuredClone(DEFAULT_RECORDS);
+      saveRecords();
     }
 
-    function getFilteredItems() {
-      const q = searchInput.value.trim().toLowerCase();
-      return items.filter(item => {
-        const matchCat = currentCategory === "Todos" || item.category === currentCategory;
-        const matchFav = !onlyFavorites || favorites.has(item.id);
-        const matchQuery = !q ||
-          item.name.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q) ||
-          item.platform.toLowerCase().includes(q) ||
-          item.focus.toLowerCase().includes(q);
-        return matchCat && matchFav && matchQuery;
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.records));
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function esc(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getWhatsAppLink(phone) {
+      const cleanDigits = (phone || "").replace(/\D/g, "");
+      return cleanDigits ? `https://wa.me/${cleanDigits}` : null;
+    }
+
+    /* Botón Compartir nativo con navigator.share + respaldo portapapeles */
+    async function shareProfile(id) {
+      const item = appState.records.find(r => r.id === id);
+      if (!item) return;
+
+      const textLines = [
+        `📡 *${item.name}* (${item.category})`,
+        item.platform ? `🎙️ Plataforma: ${item.platform}` : "",
+        item.phone ? `📞 Contacto: ${item.phone}` : "",
+        item.address ? `📍 Ubicación: ${item.address}` : "",
+        item.rate ? `💲 Tarifa/Pauta: ${item.rate}` : "",
+        item.url ? `🔗 Enlace: ${item.url}` : "",
+        item.focus ? `📝 Enfoque: ${item.focus}` : "",
+        "— Periferias · Medios y Comunicadores de Chepes, La Rioja"
+      ].filter(Boolean);
+
+      const fullText = textLines.join("\n");
+
+      if (navigator.share) {
+        try {
+          const sharePayload = {
+            title: `${item.name} — Periferias Chepes`,
+            text: fullText
+          };
+          if (item.url && item.url.startsWith("http")) {
+            sharePayload.url = item.url;
+          }
+          await navigator.share(sharePayload);
+          showToast("Perfil compartido");
+        } catch (err) {
+          if (err.name !== "AbortError") {
+            copyToClipboardFallback(fullText);
+          }
+        }
+      } else {
+        copyToClipboardFallback(fullText);
+      }
+    }
+
+    async function copyToClipboardFallback(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Ficha copiada al portapapeles");
+      } catch {
+        showToast("No se pudo compartir automáticamente");
+      }
+    }
+
+    /* ==========================================================================
+       3. FILTRADO, ORDENAMIENTO Y RENDERIZADO
+       ========================================================================== */
+    function getProcessedRecords() {
+      const query = appState.search.trim().toLowerCase();
+      const allowedCats = CATEGORY_FILTER_MAP[appState.categoryTab];
+
+      const filtered = appState.records.filter(item => {
+        if (appState.onlyFavs && !item.favorite) return false;
+        if (allowedCats && !allowedCats.includes(item.category)) return false;
+
+        if (!query) return true;
+        const searchable = [
+          item.name,
+          item.category,
+          item.platform,
+          item.phone,
+          item.address,
+          item.rate,
+          item.focus,
+          item.url
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(query);
       });
+
+      const sorted = [...filtered];
+      if (appState.sort === "name-asc") {
+        sorted.sort((a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" }));
+      } else if (appState.sort === "name-desc") {
+        sorted.sort((a, b) => b.name.localeCompare(a.name, "es", { sensitivity: "base" }));
+      } else if (appState.sort === "cat-asc") {
+        sorted.sort((a, b) => {
+          const c = a.category.localeCompare(b.category, "es", { sensitivity: "base" });
+          return c !== 0 ? c : a.name.localeCompare(b.name, "es", { sensitivity: "base" });
+        });
+      } else if (appState.sort === "cat-desc") {
+        sorted.sort((a, b) => {
+          const c = b.category.localeCompare(a.category, "es", { sensitivity: "base" });
+          return c !== 0 ? c : a.name.localeCompare(b.name, "es", { sensitivity: "base" });
+        });
+      }
+
+      return sorted;
     }
 
     function render() {
-      favCount.textContent = favorites.size;
-      const filtered = getFilteredItems();
-      resultsCount.textContent = `Mostrando ${filtered.length} de ${items.length} registros`;
+      const container = document.getElementById("directory-view");
+      const counter = document.getElementById("counter-text");
+      const favCount = document.getElementById("fav-count");
 
-      if (currentView === "cards") {
-        cardsContainer.classList.remove("hidden");
-        tableContainer.classList.add("hidden");
-        cardsContainer.innerHTML = filtered.map(item => {
-          const isFav = favorites.has(item.id);
-          return `
-            <article class="card">
-              <div>
-                <div class="card-header">
-                  <span class="badge">${escapeHtml(item.category)}</span>
-                  <button class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleFav(${item.id})" title="Marcar favorito">
-                    ${isFav ? '★' : '☆'}
-                  </button>
-                </div>
-                <h3>${escapeHtml(item.name)}</h3>
-                <p style="margin-top:0.4rem;">${escapeHtml(item.focus)}</p>
-              </div>
-              <div>
-                <div class="meta"><strong>Plataforma:</strong> ${escapeHtml(item.platform)}</div>
-                <div class="card-actions" style="margin-top:0.65rem;">
-                  <div>
-                    ${item.url ? `<a class="link-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Visitar ↗</a>` : `<span style="font-size:0.78rem;color:#94a3b8;">Sin enlace web</span>`}
-                  </div>
-                  <div style="display:flex;gap:0.3rem;">
-                    <button onclick="openEditModal(${item.id})">Editar</button>
-                    <button class="btn-danger" onclick="deleteItem(${item.id})">Eliminar</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join("");
+      const totalFavs = appState.records.filter(r => r.favorite).length;
+      favCount.textContent = totalFavs;
+
+      const list = getProcessedRecords();
+      counter.textContent = `Mostrando ${list.length} registros`;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-box animate-in">
+            <p style="font-weight:700; margin-bottom:0.35rem;">No hay registros que coincidan con la búsqueda</p>
+            <p style="font-size:0.84rem;">Cambia los filtros activos o presiona "+ Agregar Medio" para sumar un nuevo perfil.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.view === "cards") {
+        renderCards(container, list);
       } else {
-        cardsContainer.classList.add("hidden");
-        tableContainer.classList.remove("hidden");
-        tableBody.innerHTML = filtered.map(item => {
-          const isFav = favorites.has(item.id);
-          return `
-            <tr>
-              <td>
-                <button class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleFav(${item.id})">${isFav ? '★' : '☆'}</button>
-              </td>
-              <td><strong>${escapeHtml(item.name)}</strong></td>
-              <td><span class="badge">${escapeHtml(item.category)}</span></td>
-              <td>${escapeHtml(item.platform)}</td>
-              <td>${escapeHtml(item.focus)}</td>
-              <td>${item.url ? `<a class="link-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Abrir ↗</a>` : '—'}</td>
-              <td style="white-space:nowrap;">
-                <button onclick="openEditModal(${item.id})">Editar</button>
-                <button class="btn-danger" onclick="deleteItem(${item.id})">Eliminar</button>
-              </td>
-            </tr>
-          `;
-        }).join("");
+        renderTable(container, list);
       }
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function renderCards(container, list) {
+      const cardsHtml = list.map((item, idx) => {
+        const waLink = getWhatsAppLink(item.phone);
+        const delay = Math.min(idx * 20, 220);
+
+        return `
+          <article class="card animate-in" style="animation-delay:${delay}ms">
+            <div>
+              <div class="card-top">
+                <div>
+                  <span class="badge">${esc(item.category)}</span>
+                  <h3 class="card-name">${esc(item.name)}</h3>
+                  <div class="card-platform">${esc(item.platform)}</div>
+                </div>
+                <button type="button" class="fav-btn ${item.favorite ? "is-fav" : ""}" onclick="toggleFavorite('${item.id}')" title="Marcar favorito" aria-label="Favorito">
+                  <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              </div>
+
+              <div class="card-body" style="margin-top:0.75rem;">
+                ${item.phone ? `<div class="meta-line"><span><strong>Contacto:</strong> ${esc(item.phone)}</span></div>` : ""}
+                ${item.address ? `<div class="meta-line"><span><strong>Dirección:</strong> ${esc(item.address)}</span></div>` : ""}
+                ${item.rate ? `<div class="meta-line"><span><strong>Tarifa / Pauta:</strong> ${esc(item.rate)}</span></div>` : ""}
+                <div class="card-staff">${esc(item.focus)}</div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
+              ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Enlace ↗</a>` : ""}
+              <button type="button" class="btn-sm" onclick="shareProfile('${item.id}')" title="Compartir ficha">Compartir</button>
+              <button type="button" class="btn-sm" onclick="openEditModal('${item.id}')" title="Editar">Editar</button>
+              <button type="button" class="btn-sm" onclick="removeRecord('${item.id}')" title="Eliminar">✕</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.innerHTML = `<div class="cards-grid">${cardsHtml}</div>`;
     }
 
-    window.toggleFav = function(id) {
-      if (favorites.has(id)) favorites.delete(id);
-      else favorites.add(id);
-      saveState();
+    function renderTable(container, list) {
+      const rowsHtml = list.map(item => {
+        const waLink = getWhatsAppLink(item.phone);
+        return `
+          <tr>
+            <td>
+              <button type="button" class="fav-btn ${item.favorite ? "is-fav" : ""}" onclick="toggleFavorite('${item.id}')" title="Favorito">
+                <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </td>
+            <td><strong>${esc(item.name)}</strong></td>
+            <td><span class="badge">${esc(item.category)}</span></td>
+            <td>${esc(item.platform)}</td>
+            <td>
+              <div>${esc(item.phone || "—")}</div>
+              <div style="font-size:0.75rem;color:var(--text-secondary);">${esc(item.address || "")}</div>
+            </td>
+            <td>${esc(item.rate || "—")}</td>
+            <td style="max-width:260px;">${esc(item.focus)}</td>
+            <td>
+              ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Visitar ↗</a>` : "—"}
+            </td>
+            <td>
+              <div class="table-actions">
+                ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WA</a>` : ""}
+                <button type="button" class="btn-sm" onclick="shareProfile('${item.id}')" title="Compartir">Compartir</button>
+                <button type="button" class="btn-sm" onclick="openEditModal('${item.id}')" title="Editar">Editar</button>
+                <button type="button" class="btn-sm" onclick="removeRecord('${item.id}')" title="Eliminar">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="table-container animate-in">
+          <table>
+            <thead>
+              <tr>
+                <th>Fav</th>
+                <th class="sortable" onclick="toggleHeaderSort('name')">Nombre ⇅</th>
+                <th class="sortable" onclick="toggleHeaderSort('cat')">Categoría ⇅</th>
+                <th>Plataforma / Frecuencia</th>
+                <th>Contacto / Dirección</th>
+                <th>Tarifa / Pauta</th>
+                <th>Enfoque / Staff</th>
+                <th>Enlaces</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function toggleHeaderSort(field) {
+      if (field === "name") {
+        appState.sort = appState.sort === "name-asc" ? "name-desc" : "name-asc";
+      } else {
+        appState.sort = appState.sort === "cat-asc" ? "cat-desc" : "cat-asc";
+      }
+      document.getElementById("sort-select").value = appState.sort;
       render();
-    };
+    }
 
-    window.deleteItem = function(id) {
-      if (!confirm("¿Eliminar este registro del directorio?")) return;
-      items = items.filter(i => i.id !== id);
-      favorites.delete(id);
-      saveState();
+    /* ==========================================================================
+       4. CRUD Y FAVORITOS
+       ========================================================================== */
+    function toggleFavorite(id) {
+      const idx = appState.records.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      appState.records[idx].favorite = !appState.records[idx].favorite;
+      saveRecords();
       render();
-    };
+      showToast(appState.records[idx].favorite ? "Añadido a favoritos" : "Quitado de favoritos");
+    }
 
-    // Modal CRUD
-    const crudModal = document.getElementById("crudModal");
-    const crudForm = document.getElementById("crudForm");
-    const modalTitle = document.getElementById("modalTitle");
+    function removeRecord(id) {
+      const target = appState.records.find(r => r.id === id);
+      if (!target) return;
+      if (!confirm(`¿Eliminar "${target.name}" del directorio?`)) return;
+      appState.records = appState.records.filter(r => r.id !== id);
+      saveRecords();
+      render();
+      showToast("Registro eliminado");
+    }
 
-    document.getElementById("addBtn").addEventListener("click", () => {
-      modalTitle.textContent = "Agregar Nuevo Medio o Perfil";
-      crudForm.reset();
-      document.getElementById("entryId").value = "";
-      crudModal.classList.add("open");
-    });
+    const modal = document.getElementById("crud-modal");
+    const form = document.getElementById("media-form");
 
-    window.openEditModal = function(id) {
-      const item = items.find(i => i.id === id);
+    function openAddModal() {
+      document.getElementById("modal-heading").textContent = "Agregar Nuevo Medio o Perfil";
+      form.reset();
+      document.getElementById("f-id").value = "";
+      modal.classList.add("open");
+      document.getElementById("f-name").focus();
+    }
+
+    function openEditModal(id) {
+      const item = appState.records.find(r => r.id === id);
       if (!item) return;
-      modalTitle.textContent = "Editar Registro";
-      document.getElementById("entryId").value = item.id;
-      document.getElementById("entryName").value = item.name;
-      document.getElementById("entryCategory").value = item.category;
-      document.getElementById("entryPlatform").value = item.platform;
-      document.getElementById("entryUrl").value = item.url || "";
-      document.getElementById("entryFocus").value = item.focus;
-      crudModal.classList.add("open");
-    };
+      document.getElementById("modal-heading").textContent = "Editar Medio o Perfil";
+      document.getElementById("f-id").value = item.id;
+      document.getElementById("f-name").value = item.name || "";
+      document.getElementById("f-category").value = item.category || "Portal Digital";
+      document.getElementById("f-platform").value = item.platform || "";
+      document.getElementById("f-phone").value = item.phone || "";
+      document.getElementById("f-address").value = item.address || "";
+      document.getElementById("f-rate").value = item.rate || "";
+      document.getElementById("f-url").value = item.url || "";
+      document.getElementById("f-focus").value = item.focus || "";
+      modal.classList.add("open");
+    }
 
-    document.getElementById("cancelModalBtn").addEventListener("click", () => {
-      crudModal.classList.remove("open");
-    });
+    function closeModal() {
+      modal.classList.remove("open");
+    }
 
-    crudForm.addEventListener("submit", e => {
+    form.addEventListener("submit", e => {
       e.preventDefault();
-      const idVal = document.getElementById("entryId").value;
-      const record = {
-        id: idVal ? Number(idVal) : Date.now(),
-        name: document.getElementById("entryName").value.trim(),
-        category: document.getElementById("entryCategory").value,
-        platform: document.getElementById("entryPlatform").value.trim(),
-        url: document.getElementById("entryUrl").value.trim(),
-        focus: document.getElementById("entryFocus").value.trim()
+      const id = document.getElementById("f-id").value;
+      const entry = {
+        name: document.getElementById("f-name").value.trim(),
+        category: document.getElementById("f-category").value,
+        platform: document.getElementById("f-platform").value.trim(),
+        phone: document.getElementById("f-phone").value.trim(),
+        address: document.getElementById("f-address").value.trim(),
+        rate: document.getElementById("f-rate").value.trim(),
+        url: document.getElementById("f-url").value.trim(),
+        focus: document.getElementById("f-focus").value.trim()
       };
-      if (idVal) {
-        items = items.map(i => i.id === record.id ? record : i);
+
+      if (!entry.name || !entry.platform || !entry.focus) return;
+
+      if (id) {
+        const idx = appState.records.findIndex(r => r.id === id);
+        if (idx !== -1) {
+          appState.records[idx] = { ...appState.records[idx], ...entry };
+          showToast("Registro actualizado");
+        }
       } else {
-        items.unshift(record);
+        appState.records.unshift({
+          id: "perif-" + Date.now(),
+          ...entry,
+          favorite: false
+        });
+        showToast("Nuevo medio registrado");
       }
-      saveState();
-      crudModal.classList.remove("open");
+
+      saveRecords();
+      closeModal();
       render();
     });
 
-    // Filtros y vistas
-    document.querySelectorAll("#categoryFilters button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#categoryFilters button").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCategory = btn.dataset.cat;
-        render();
-      });
-    });
-
-    searchInput.addEventListener("input", render);
-
-    favFilterBtn.addEventListener("click", () => {
-      onlyFavorites = !onlyFavorites;
-      favFilterBtn.classList.toggle("active", onlyFavorites);
-      render();
-    });
-
-    document.getElementById("viewCardsBtn").addEventListener("click", e => {
-      currentView = "cards";
-      e.target.classList.add("active");
-      document.getElementById("viewTableBtn").classList.remove("active");
-      render();
-    });
-
-    document.getElementById("viewTableBtn").addEventListener("click", e => {
-      currentView = "table";
-      e.target.classList.add("active");
-      document.getElementById("viewCardsBtn").classList.remove("active");
-      render();
-    });
-
-    // Exportar JSON y CSV
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const dataStr = JSON.stringify(getFilteredItems(), null, 2);
-      downloadFile(dataStr, "medios-chepes-la-rioja.json", "application/json");
-    });
-
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const rows = getFilteredItems();
-      const headers = ["ID", "Nombre", "Categoria", "Plataforma", "Enfoque", "URL", "Favorito"];
-      const csv = [
-        headers.join(","),
-        ...rows.map(r => [
-          r.id,
-          `"${(r.name || "").replace(/"/g, '""')}"`,
-          `"${(r.category || "").replace(/"/g, '""')}"`,
-          `"${(r.platform || "").replace(/"/g, '""')}"`,
-          `"${(r.focus || "").replace(/"/g, '""')}"`,
-          `"${(r.url || "").replace(/"/g, '""')}"`,
-          favorites.has(r.id) ? "Si" : "No"
-        ].join(","))
-      ].join("\n");
-      downloadFile("\uFEFF" + csv, "medios-chepes-la-rioja.csv", "text/csv;charset=utf-8;");
-    });
-
-    function downloadFile(content, filename, mimeType) {
+    /* ==========================================================================
+       5. IMPORTACIÓN / EXPORTACIÓN JSON Y CSV
+       ========================================================================== */
+    function triggerDownload(content, filename, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
       URL.revokeObjectURL(url);
     }
 
-    document.getElementById("resetDataBtn").addEventListener("click", () => {
-      if (!confirm("¿Restaurar el listado original de medios y borrar cambios locales?")) return;
-      items = [...INITIAL_DATA];
-      favorites.clear();
-      saveState();
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      triggerDownload(JSON.stringify(appState.records, null, 2), "periferias-chepes.json", "application/json;charset=utf-8");
+      showToast("Archivo JSON descargado");
+    });
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const cols = ["id", "name", "category", "platform", "phone", "address", "rate", "url", "focus", "favorite"];
+      const escapeCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csvLines = [
+        cols.join(","),
+        ...appState.records.map(rec => cols.map(c => escapeCsv(rec[c])).join(","))
+      ];
+      triggerDownload("\uFEFF" + csvLines.join("\n"), "periferias-chepes.csv", "text/csv;charset=utf-8");
+      showToast("Archivo CSV descargado");
+    });
+
+    const fileInput = document.getElementById("file-input");
+    document.getElementById("btn-import").addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const rawText = ev.target.result;
+          let rows = [];
+          if (file.name.toLowerCase().endsWith(".json")) {
+            const parsed = JSON.parse(rawText);
+            if (!Array.isArray(parsed)) throw new Error("JSON inválido");
+            rows = parsed;
+          } else {
+            rows = parseCsvContent(rawText);
+          }
+
+          if (!rows.length) {
+            showToast("El archivo está vacío o tiene formato inválido");
+            return;
+          }
+
+          appState.records = rows.map((r, i) => ({
+            id: r.id || `imp-${Date.now()}-${i}`,
+            name: String(r.name || r.nombre || "Sin nombre").trim(),
+            category: String(r.category || r.categoria || "Portal Digital").trim(),
+            platform: String(r.platform || r.plataforma || "").trim(),
+            phone: String(r.phone || r.telefono || "").trim(),
+            address: String(r.address || r.direccion || "").trim(),
+            rate: String(r.rate || r.tarifa || "").trim(),
+            url: String(r.url || r.enlace || "").trim(),
+            focus: String(r.focus || r.enfoque || "").trim(),
+            favorite: r.favorite === true || String(r.favorite).toLowerCase() === "true"
+          }));
+
+          saveRecords();
+          render();
+          showToast(`Se cargaron ${appState.records.length} registros`);
+        } catch {
+          showToast("No se pudo procesar el archivo importado");
+        } finally {
+          fileInput.value = "";
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    function parseCsvContent(text) {
+      const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) return [];
+      const parseLine = line => {
+        const out = [];
+        let buf = "", quoted = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (quoted && line[i + 1] === '"') { buf += '"'; i++; }
+            else { quoted = !quoted; }
+          } else if (ch === "," && !quoted) {
+            out.push(buf); buf = "";
+          } else {
+            buf += ch;
+          }
+        }
+        out.push(buf);
+        return out;
+      };
+      const headers = parseLine(lines[0]).map(h => h.trim().toLowerCase());
+      return lines.slice(1).map(l => {
+        const vals = parseLine(l);
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = vals[idx] ?? ""; });
+        return obj;
+      });
+    }
+
+    document.getElementById("btn-restore").addEventListener("click", () => {
+      if (!confirm("¿Restaurar los datos iniciales de medios de Chepes?")) return;
+      appState.records = structuredClone(DEFAULT_RECORDS);
+      saveRecords();
+      render();
+      showToast("Directorio inicial restaurado");
+    });
+
+    /* ==========================================================================
+       6. TEMA CLARO / OSCURO Y EVENTOS DE NAVEGACIÓN
+       ========================================================================== */
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const label = document.getElementById("theme-label");
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (theme === "dark") {
+        label.textContent = "◐ Modo Claro";
+        metaTheme.setAttribute("content", "#111111");
+      } else {
+        label.textContent = "◐ Modo Oscuro";
+        metaTheme.setAttribute("content", "#f4f4f5");
+      }
+    }
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      setTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      appState.search = e.target.value;
       render();
     });
 
-    // PWA: Manifest dinámico + Service Worker embebido (funciona en cualquier servidor HTTPS/localhost)
-    (function setupPWA() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0f172a"/><circle cx="256" cy="256" r="140" fill="none" stroke="#3b82f6" stroke-width="28"/><circle cx="256" cy="256" r="56" fill="#60a5fa"/></svg>`;
-      const iconUrl = "data:image/svg+xml;base64," + btoa(iconSvg);
+    document.getElementById("sort-select").addEventListener("change", e => {
+      appState.sort = e.target.value;
+      render();
+    });
 
-      const manifest = {
-        name: "Medios y Comunicadores — Chepes, La Rioja",
-        short_name: "Medios Chepes",
-        start_url: "./",
+    document.getElementById("btn-fav-filter").addEventListener("click", e => {
+      appState.onlyFavs = !appState.onlyFavs;
+      e.currentTarget.classList.toggle("btn-primary", appState.onlyFavs);
+      e.currentTarget.setAttribute("aria-pressed", String(appState.onlyFavs));
+      render();
+    });
+
+    document.getElementById("category-pills").addEventListener("click", e => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      appState.categoryTab = btn.dataset.cat;
+      render();
+    });
+
+    document.getElementById("btn-view-cards").addEventListener("click", e => {
+      appState.view = "cards";
+      e.currentTarget.classList.add("active");
+      document.getElementById("btn-view-table").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("btn-view-table").addEventListener("click", e => {
+      appState.view = "table";
+      e.currentTarget.classList.add("active");
+      document.getElementById("btn-view-cards").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("btn-add").addEventListener("click", openAddModal);
+    document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+    document.getElementById("btn-cancel-modal").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    /* ==========================================================================
+       7. PWA AUTOCONTENIDA (MANIFEST.JSON + SERVICE WORKER EN UN SOLO HTML)
+       ========================================================================== */
+    function registerStandalonePWA() {
+      const manifestData = {
+        name: "Periferias",
+        short_name: "Periferias",
+        description: "Periferias — Directorio interactivo de medios de comunicación, radios, streaming, periodistas e influencers de Chepes, La Rioja.",
+        start_url: location.href,
+        scope: "./",
         display: "standalone",
-        background_color: "#f8fafc",
-        theme_color: "#0f172a",
-        description: "Directorio interactivo de medios, radios, streaming y periodistas de Chepes, La Rioja.",
+        orientation: "any",
+        background_color: "#09090b",
+        theme_color: "#111111",
         icons: [
-          { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
-          { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23111111'/%3E%3Ccircle cx='96' cy='96' r='52' fill='none' stroke='%23d4d4d4' stroke-width='12'/%3E%3Ccircle cx='96' cy='96' r='22' fill='%23ffffff'/%3E%3C/svg%3E",
+            sizes: "192x192",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          },
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23111111'/%3E%3Ccircle cx='256' cy='256' r='140' fill='none' stroke='%23d4d4d4' stroke-width='28'/%3E%3Ccircle cx='256' cy='256' r='56' fill='%23ffffff'/%3E%3C/svg%3E",
+            sizes: "512x512",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          }
         ]
       };
 
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const manifestLink = document.createElement("link");
-      manifestLink.rel = "manifest";
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
+      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+      document.getElementById("pwa-manifest").setAttribute("href", URL.createObjectURL(manifestBlob));
 
-      if ("serviceWorker" in navigator) {
-        const swCode = `
-          const CACHE_NAME = 'chepes-medios-pwa-v1';
-          self.addEventListener('install', e => {
-            e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(['./'])));
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        const swSource = `
+          const CACHE_NAME = 'periferias-chepes-pwa-v4';
+          const ASSETS_TO_CACHE = [self.location.href.split('#')[0]];
+
+          self.addEventListener('install', event => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE))
+            );
             self.skipWaiting();
           });
-          self.addEventListener('activate', e => {
-            e.waitUntil(self.clients.claim());
+
+          self.addEventListener('activate', event => {
+            event.waitUntil(
+              caches.keys().then(keys =>
+                Promise.all(
+                  keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+                )
+              )
+            );
+            self.clients.claim();
           });
-          self.addEventListener('fetch', e => {
-            e.respondWith(
-              caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-                const clone = res.clone();
-                caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
-                return res;
-              }).catch(() => cached))
+
+          self.addEventListener('fetch', event => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              caches.match(event.request).then(cachedResponse => {
+                if (cachedResponse) {
+                  return cachedResponse;
+                }
+                return fetch(event.request)
+                  .then(networkResponse => {
+                    if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+                      const responseClone = networkResponse.clone();
+                      caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
+                    }
+                    return networkResponse;
+                  })
+                  .catch(() => caches.match(ASSETS_TO_CACHE[0]));
+              })
             );
           });
         `;
-        const swBlob = new Blob([swCode], { type: "application/javascript" });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
+        const swBlob = new Blob([swSource], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
       }
 
-      let deferredPrompt;
-      const installBtn = document.getElementById("installPwaBtn");
+      let installPromptEvent;
+      const btnInstall = document.getElementById("btn-install");
       window.addEventListener("beforeinstallprompt", e => {
         e.preventDefault();
-        deferredPrompt = e;
-        installBtn.classList.remove("hidden");
+        installPromptEvent = e;
+        btnInstall.style.display = "inline-flex";
       });
-      installBtn.addEventListener("click", async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.classList.add("hidden");
-      });
-    })();
 
-    render();
+      btnInstall.addEventListener("click", async () => {
+        if (!installPromptEvent) return;
+        installPromptEvent.prompt();
+        const choice = await installPromptEvent.userChoice;
+        if (choice.outcome === "accepted") btnInstall.style.display = "none";
+        installPromptEvent = null;
+      });
+    }
+
+    /* ==========================================================================
+       8. INICIALIZACIÓN
+       ========================================================================== */
+    (function bootstrap() {
+      const storedTheme = localStorage.getItem(THEME_KEY) || "dark";
+      setTheme(storedTheme);
+      loadRecords();
+      render();
+      registerStandalonePWA();
+    })();
   </script>
 </body>
 </html>
