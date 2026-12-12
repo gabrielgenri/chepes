@@ -828,7 +828,7 @@
 
   <script>
     /* ==========================================================================
-       1. DATOS INICIALES PRECARGADOS (DIRECTORIO COMPLETO DE CHEPES, LA RIOJA)
+       1. DATOS INICIALES PRECARGADOS (DIRECTORIO COMPLETO DE ROSARIO VERA PEÑALOZA)
        ========================================================================== */
     const DEFAULT_RECORDS = [
       {
@@ -921,10 +921,10 @@
         category: "Radio FM / Web",
         platform: "91.9 / 91.5 FM y Streaming Web",
         phone: "+54 9 3821 457272",
-        address: "Av. San Martín (RN 141) 1042, Chepes, La Rioja",
+        address: "Av. San Martín y Perón, Chepes, La Rioja",
         rate: "Consultar",
         url: "https://www.radiodelsur919.com.ar/",
-        focus: "Emisora histórica del sur riojano con noticias, exteriores en vivo, campo y folklore.",
+        focus: "Emisora histórica del sur riojano (Dir. Carlos Eduardo Cuello) con noticias, exteriores en vivo, campo y folklore.",
         favorite: false
       },
       {
@@ -936,7 +936,7 @@
         address: "Francisco Belindo Fernández S/N (e/ M. Moreno e Yrigoyen), Chepes",
         rate: "Espacios comunitarios / consultar",
         url: "https://radiolatusca.wordpress.com/",
-        focus: "Comunicación popular, alternativa y articulación con organizaciones sociales.",
+        focus: "Comunicación popular, alternativa y articulación con organizaciones sociales (AECHELAR).",
         favorite: false
       },
       {
@@ -948,23 +948,35 @@
         address: "Chepes, La Rioja",
         rate: "Consultar",
         url: "https://radioimagenchepes.com.ar/",
-        focus: "Programación musical, entretenimiento, actualidad departamental e información deportiva.",
+        focus: "Emisora de Medios Imagen (Dir. José Luis Pérez Muñoz). Programación informativa, Buenos Días Chepes y deportes.",
         favorite: false
       },
       {
         id: "11",
         name: "Radio Activa 100.7 Chepes",
         category: "Radio FM / Web",
-        platform: "100.7 MHz / App Móvil / Redes",
+        platform: "100.7 MHz / App Móvil / Instagram y FB",
         phone: "03821-452015",
         address: "Av. San Martín 302, Chepes, La Rioja",
         rate: "Consultar pauta y sorteos",
-        url: "https://www.facebook.com/radioactiva1007chepes/",
-        focus: "Medio radial y productora audiovisual de Rosario Vera Peñaloza con programación musical, deportes y programas como Dale Play.",
+        url: "https://www.instagram.com/radioactiva100.7chepes/",
+        focus: "Medio radial y productora audiovisual de Rosario Vera Peñaloza (Dir. Arturo Cortez) con música y deportes.",
         favorite: false
       },
       {
         id: "12",
+        name: "Radio La Voz del Pueblo FM 97.7",
+        category: "Radio FM / Web",
+        platform: "FM 97.7 MHz y Streaming Online",
+        phone: "",
+        address: "Desiderio Tello, Dpto. Rosario Vera Peñaloza, La Rioja",
+        rate: "Consultar",
+        url: "https://www.tv-argentina.com.ar/provincia/radio-la-rioja-977-voz-del-pueblo-d-tello.html",
+        focus: "Emisora local de Desiderio Tello con información comunitaria, música regional y servicio a vecinos del interior departamental.",
+        favorite: false
+      },
+      {
+        id: "13",
         name: "Radio María Chepes",
         category: "Radio FM / Web",
         platform: "98.9 MHz",
@@ -976,7 +988,7 @@
         favorite: false
       },
       {
-        id: "13",
+        id: "14",
         name: "Magma Stream",
         category: "Streaming / TV",
         platform: "YouTube (@MAGMASTREAM) y Facebook",
@@ -988,7 +1000,7 @@
         favorite: true
       },
       {
-        id: "14",
+        id: "15",
         name: "Canal 5 TV Chepes",
         category: "Streaming / TV",
         platform: "canal5tvchepes.com.ar",
@@ -1000,7 +1012,7 @@
         favorite: false
       },
       {
-        id: "15",
+        id: "16",
         name: "Chepes RVP Audiovisual",
         category: "Streaming / TV",
         platform: "YouTube (Chepes RVP)",
@@ -1012,7 +1024,19 @@
         favorite: false
       },
       {
-        id: "16",
+        id: "17",
+        name: "Antonio Carrizo",
+        category: "Periodista / Corresponsal",
+        platform: "El Cronista Chepes • Corresponsal Medios Rioja",
+        phone: "",
+        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
+        rate: "Cobertura periodística y prensa",
+        url: "https://www.facebook.com/antonio.carrizo.9/",
+        focus: "Periodista, fotógrafo y director de El Cronista Chepes con más de 30 años de trayectoria en coberturas departamentales y provinciales.",
+        favorite: false
+      },
+      {
+        id: "18",
         name: "Raúl Peñaloza",
         category: "Periodista / Corresponsal",
         platform: "Corresponsal Multiplataforma Fénix",
@@ -1024,7 +1048,7 @@
         favorite: false
       },
       {
-        id: "17",
+        id: "19",
         name: "Horacio 'Archí' Torres",
         category: "Periodista / Corresponsal",
         platform: "Medios locales y regionales",
@@ -1036,7 +1060,7 @@
         favorite: false
       },
       {
-        id: "18",
+        id: "20",
         name: "César Casco",
         category: "Periodista / Corresponsal",
         platform: "Periodismo Deportivo (El Parlantito del Gol)",
@@ -1048,19 +1072,43 @@
         favorite: false
       },
       {
-        id: "19",
+        id: "21",
         name: "Conociendo Chepes",
         category: "Creador / Influencer",
         platform: "Instagram y TikTok (@conociendo.chepes)",
         phone: "",
         address: "Chepes, La Rioja",
         rate: "Canjes y difusión turística",
-        url: "https://www.instagram.com/",
-        focus: "Difusión turística, paisajes, historia urbana e identidad cultural chepeña.",
+        url: "https://www.instagram.com/conociendo.chepes/",
+        focus: "Difusión turística, paisajes, postales, historia urbana e identidad cultural chepeña.",
         favorite: false
       },
       {
-        id: "20",
+        id: "22",
+        name: "Turismo Rosario Vera Peñaloza",
+        category: "Creador / Influencer",
+        platform: "Instagram (@turismorvp) y Facebook (@TurismoRVP)",
+        phone: "+54 3821 409473",
+        address: "Av. 9 de Julio e/ Sarmiento y Los Andes, Chepes",
+        rate: "Promoción turística y agenda cultural",
+        url: "https://www.instagram.com/turismorvp/",
+        focus: "Difusión oficial de circuitos turísticos, Museo de los Caudillos en Villa Chepes, Sierra de Argañaraz y eventos culturales.",
+        favorite: false
+      },
+      {
+        id: "23",
+        name: "Prensa Municipio Rosario Vera Peñaloza",
+        category: "Portal Digital",
+        platform: "Web (rvp.gob.ar) • Facebook (@MunicipiodeChepes) • IG",
+        phone: "",
+        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
+        rate: "Comunicación institucional",
+        url: "https://www.facebook.com/MunicipiodeChepes/",
+        focus: "Canal oficial de comunicación departamental con información de servicios, obras y actividades en Chepes, Desiderio Tello y parajes rurales.",
+        favorite: false
+      },
+      {
+        id: "24",
         name: "Guía Comercial y Eventos Chepes",
         category: "Creador / Influencer",
         platform: "Redes Sociales Locales",
@@ -1083,8 +1131,8 @@
       "Creadores / Influencers": ["Creador / Influencer", "Creadores / Influencers"]
     };
 
-    const STORAGE_KEY = "periferias_chepes_directory_v6";
-    const THEME_KEY = "periferias_chepes_theme_v6";
+    const STORAGE_KEY = "periferias_chepes_directory_v7";
+    const THEME_KEY = "periferias_chepes_theme_v7";
 
     let appState = {
       records: [],
