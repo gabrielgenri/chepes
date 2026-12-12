@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chepes-medios-pwa-v3';
+const CACHE_NAME = 'periferias-chepes-pwa-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

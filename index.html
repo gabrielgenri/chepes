@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" id="metaThemeColor" content="#111111" />
-  <meta name="description" content="Directorio completo de medios, radios, streaming, periodistas e influencers de Chepes, La Rioja. PWA adaptable a móviles en escala de grises con modo claro/oscuro." />
-  <title>Directorio de Medios y Comunicadores — Chepes, La Rioja</title>
+  <meta name="apple-mobile-web-app-title" content="Periferias" />
+  <meta name="application-name" content="Periferias" />
+  <meta name="description" content="Periferias — Directorio completo de medios, radios, streaming, periodistas e influencers de Chepes, La Rioja. PWA adaptable a móviles en escala de grises." />
+  <title>Periferias — Medios y Comunicadores de Chepes, La Rioja</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23111111'/%3E%3Ccircle cx='256' cy='256' r='140' fill='none' stroke='%23d4d4d4' stroke-width='28'/%3E%3Ccircle cx='256' cy='256' r='56' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
@@ -199,7 +201,7 @@
     }
 
     .search-box {
-      flex: 1 1 280px;
+      flex: 1 1 260px;
       padding: 0.62rem 0.9rem;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -213,6 +215,23 @@
       outline: none;
       border-color: var(--text);
       box-shadow: 0 0 0 3px rgba(113, 113, 122, 0.2);
+    }
+
+    .sort-select {
+      padding: 0.48rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--text);
     }
 
     .action-group {
@@ -456,6 +475,13 @@
       font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+
+    th:hover {
+      background: var(--border);
     }
 
     tr {
@@ -575,7 +601,12 @@
       .search-box {
         flex: 1 1 auto;
         width: 100%;
-        font-size: 16px; /* Evita zoom automático en iOS */
+        font-size: 16px;
+      }
+      .sort-select {
+        width: 100%;
+        padding: 0.55rem 0.75rem;
+        font-size: 16px;
       }
       .action-group {
         display: grid;
@@ -615,8 +646,8 @@
   <header>
     <div class="container header-top">
       <div>
-        <h1>Medios y Comunicadores — Chepes, La Rioja</h1>
-        <p>Departamento Rosario Vera Peñaloza • Directorio PWA Monocromo</p>
+        <h1>Periferias — Medios y Comunicadores de Chepes</h1>
+        <p>Departamento Rosario Vera Peñaloza, La Rioja • Directorio PWA</p>
       </div>
       <div class="header-controls">
         <span class="pwa-status"><span class="pwa-dot"></span><span id="pwaStatusText">PWA Lista Offline</span></span>
@@ -630,6 +661,13 @@
     <section class="toolbar">
       <div class="toolbar-row">
         <input type="search" id="searchInput" class="search-box" placeholder="Buscar por medio, periodista, staff, frecuencia, dirección, teléfono o tarifa..." />
+        <select id="sortSelect" class="sort-select" aria-label="Ordenar resultados">
+          <option value="default">Orden: Predeterminado</option>
+          <option value="name-asc">Orden: Nombre (A → Z)</option>
+          <option value="name-desc">Orden: Nombre (Z → A)</option>
+          <option value="cat-asc">Orden: Categoría (A → Z)</option>
+          <option value="cat-desc">Orden: Categoría (Z → A)</option>
+        </select>
         <div class="action-group">
           <button id="favFilterBtn" title="Ver solo favoritos">★ Favoritos (<span id="favCount">0</span>)</button>
           <button id="viewCardsBtn" class="active">Tarjetas</button>
@@ -671,8 +709,8 @@
         <thead>
           <tr>
             <th>Fav</th>
-            <th>Nombre</th>
-            <th>Categoría</th>
+            <th data-sort-col="name" title="Clic para ordenar por Nombre">Nombre <span id="sortIndName">⇅</span></th>
+            <th data-sort-col="cat" title="Clic para ordenar por Categoría">Categoría <span id="sortIndCat">⇅</span></th>
             <th>Plataforma / Frecuencia</th>
             <th>Contacto / Dirección</th>
             <th>Tarifa / Pauta</th>
@@ -772,6 +810,7 @@
     let currentCategory = "Todos";
     let onlyFavorites = false;
     let currentView = "cards";
+    let currentSort = "default";
 
     // Gestión de Tema Claro / Oscuro
     const themeToggleBtn = document.getElementById("themeToggleBtn");
@@ -802,9 +841,12 @@
     const tableContainer = document.getElementById("tableContainer");
     const tableBody = document.getElementById("tableBody");
     const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
     const resultsCount = document.getElementById("resultsCount");
     const favCount = document.getElementById("favCount");
     const favFilterBtn = document.getElementById("favFilterBtn");
+    const sortIndName = document.getElementById("sortIndName");
+    const sortIndCat = document.getElementById("sortIndCat");
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -812,9 +854,9 @@
       favCount.textContent = favorites.size;
     }
 
-    function getFilteredItems() {
+    function getFilteredAndSortedItems() {
       const q = searchInput.value.trim().toLowerCase();
-      return items.filter(item => {
+      const filtered = items.filter(item => {
         const matchCat = currentCategory === "Todos" || item.category === currentCategory;
         const matchFav = !onlyFavorites || favorites.has(item.id);
         const matchQuery = !q ||
@@ -827,6 +869,30 @@
           (item.focus || "").toLowerCase().includes(q);
         return matchCat && matchFav && matchQuery;
       });
+
+      const sorted = [...filtered];
+      if (currentSort === "name-asc") {
+        sorted.sort((a, b) => (a.name || "").localeCompare(b.name || "", "es", { sensitivity: "base" }));
+      } else if (currentSort === "name-desc") {
+        sorted.sort((a, b) => (b.name || "").localeCompare(a.name || "", "es", { sensitivity: "base" }));
+      } else if (currentSort === "cat-asc") {
+        sorted.sort((a, b) => {
+          const catCmp = (a.category || "").localeCompare(b.category || "", "es", { sensitivity: "base" });
+          return catCmp !== 0 ? catCmp : (a.name || "").localeCompare(b.name || "", "es", { sensitivity: "base" });
+        });
+      } else if (currentSort === "cat-desc") {
+        sorted.sort((a, b) => {
+          const catCmp = (b.category || "").localeCompare(a.category || "", "es", { sensitivity: "base" });
+          return catCmp !== 0 ? catCmp : (a.name || "").localeCompare(b.name || "", "es", { sensitivity: "base" });
+        });
+      }
+      return sorted;
+    }
+
+    function updateSortIndicators() {
+      sortSelect.value = currentSort;
+      sortIndName.textContent = currentSort === "name-asc" ? "↑" : currentSort === "name-desc" ? "↓" : "⇅";
+      sortIndCat.textContent = currentSort === "cat-asc" ? "↑" : currentSort === "cat-desc" ? "↓" : "⇅";
     }
 
     function formatWhatsAppUrl(phone) {
@@ -838,8 +904,9 @@
     }
 
     function render() {
+      updateSortIndicators();
       favCount.textContent = favorites.size;
-      const filtered = getFilteredItems();
+      const filtered = getFilteredAndSortedItems();
       resultsCount.textContent = `Mostrando ${filtered.length} de ${items.length} registros`;
 
       if (currentView === "cards") {
@@ -937,6 +1004,24 @@
       saveState();
       render();
     };
+
+    // Ordenamiento desde selector y encabezados de tabla
+    sortSelect.addEventListener("change", e => {
+      currentSort = e.target.value;
+      render();
+    });
+
+    document.querySelectorAll("th[data-sort-col]").forEach(th => {
+      th.addEventListener("click", () => {
+        const col = th.dataset.sortCol;
+        if (col === "name") {
+          currentSort = currentSort === "name-asc" ? "name-desc" : "name-asc";
+        } else if (col === "cat") {
+          currentSort = currentSort === "cat-asc" ? "cat-desc" : "cat-asc";
+        }
+        render();
+      });
+    });
 
     // Modal CRUD
     const crudModal = document.getElementById("crudModal");
@@ -1119,12 +1204,12 @@
 
     // Exportar JSON y CSV
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const dataStr = JSON.stringify(getFilteredItems(), null, 2);
-      downloadFile(dataStr, "medios-chepes-la-rioja.json", "application/json");
+      const dataStr = JSON.stringify(getFilteredAndSortedItems(), null, 2);
+      downloadFile(dataStr, "periferias-medios-chepes.json", "application/json");
     });
 
     document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const rows = getFilteredItems();
+      const rows = getFilteredAndSortedItems();
       const headers = ["ID", "Nombre", "Categoria", "Plataforma", "Telefono", "Direccion", "Tarifa", "Enfoque", "URL", "Favorito"];
       const csv = [
         headers.join(","),
@@ -1141,7 +1226,7 @@
           favorites.has(r.id) ? "Si" : "No"
         ].join(","))
       ].join("\n");
-      downloadFile("\uFEFF" + csv, "medios-chepes-la-rioja.csv", "text/csv;charset=utf-8;");
+      downloadFile("\uFEFF" + csv, "periferias-medios-chepes.csv", "text/csv;charset=utf-8;");
     });
 
     function downloadFile(content, filename, mimeType) {
@@ -1158,6 +1243,7 @@
       if (!confirm("¿Restaurar los 19 registros originales y borrar cambios locales?")) return;
       items = [...INITIAL_DATA];
       favorites.clear();
+      currentSort = "default";
       saveState();
       render();
     });

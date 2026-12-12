@@ -1,7 +1,7 @@
 {
-  "name": "Directorio de Medios y Comunicadores — Chepes, La Rioja",
-  "short_name": "Medios Chepes",
-  "description": "Directorio interactivo de medios de comunicación, radios, streaming, periodistas e influencers de Chepes, La Rioja.",
+  "name": "Periferias",
+  "short_name": "Periferias",
+  "description": "Periferias — Directorio interactivo de medios de comunicación, radios, streaming, periodistas e influencers de Chepes, La Rioja.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
