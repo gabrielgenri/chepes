@@ -828,103 +828,247 @@
 
   <script>
     /* ==========================================================================
-       1. DATOS INICIALES PRECARGADOS (MEDIOS VERIFICADOS DE CHEPES, LA RIOJA)
+       1. DATOS INICIALES PRECARGADOS (DIRECTORIO COMPLETO DE CHEPES, LA RIOJA)
        ========================================================================== */
     const DEFAULT_RECORDS = [
       {
-        id: "chepes-orion-887",
+        id: "1",
         name: "Radio Orión FM 88.7",
         category: "Radio FM / Web",
-        platform: "FM 88.7 MHz • Streaming Web • Orion Media",
-        phone: "+54 3821 421019",
+        platform: "88.7 MHz y Streaming Web",
+        phone: "03821-420887",
         address: "Av. 9 de Julio 757, Chepes, La Rioja",
-        rate: "Consultar pauta comercial / Auspicio de programas",
+        rate: "Consultar pauta comercial",
         url: "https://www.orionfmchepes.com.ar/",
-        focus: "Emisora fundada en mayo de 1989. Programas: Mañanas de Radio, Informe Orión, InfoRadio, Volviendo a Casa. Staff: Dagma Montivero, Marcelo Albornoz, Isabel Carrizo, Aldo Endrizzi.",
+        focus: "Emisora local de amplia audiencia. Staff de conductores: Dagma Montivero, Marcelo Albornoz, Isabel Carrizo y Aldo Endrizzi.",
         favorite: true
       },
       {
-        id: "chepes-delsur-919",
-        name: "Radio del Sur 91.9 FM",
+        id: "2",
+        name: "FM del Sol 99.9",
         category: "Radio FM / Web",
-        platform: "FM 91.9 / 91.5 MHz • Streaming Online (LRN386)",
-        phone: "+54 9 3821 457272",
-        address: "Av. San Martín (RN 141) 1042, Chepes, La Rioja",
-        rate: "Consultar publicidad y avisos comerciales",
-        url: "https://www.radiodelsur919.com.ar/",
-        focus: "Transmisión 24 horas en los Llanos riojanos con noticias locales, campo, folklore, deportes y transmisiones en vivo.",
-        favorite: true
-      },
-      {
-        id: "chepes-delsol-999",
-        name: "FM del Sol 99.9 MHz",
-        category: "Radio FM / Web",
-        platform: "FM 99.9 MHz • App Android • Facebook Live",
+        platform: "99.9 MHz y App Móvil Android",
         phone: "+54 9 3821 404840",
         address: "9 de Julio, Chepes Viejo, Chepes, La Rioja",
-        rate: "Consultar pauta en radio y portal web",
+        rate: "Consultar",
         url: "https://fmdelsolchepes.com.ar/",
-        focus: "Integrante de Cadena del Sol (fundada en 2010). Noticias locales, provinciales, policiales, deportes y entretenimiento.",
-        favorite: false
-      },
-      {
-        id: "chepes-metro-1077",
-        name: "Radio Metro 107.7 FM / Radio Metro TV",
-        category: "Radio FM / Web",
-        platform: "FM 107.7 MHz • Radio Metro TV • App / Web",
-        phone: "+54 380 4524639",
-        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
-        rate: "Consultar pauta multimedio (FM + TV + Web)",
-        url: "https://www.radiometrochepes.com.ar/",
-        focus: "Multimedio digital del sur de La Rioja. Programas en vivo como Mañanas de Metro, noticias locales, regionales y cobertura policial.",
+        focus: "Programación musical, actualidad departamental y transmisión digital mediante su aplicación móvil.",
         favorite: true
       },
       {
-        id: "chepes-imagen-897",
-        name: "Radio Imagen 89.7 FM",
-        category: "Radio FM / Web",
-        platform: "FM 89.7 MHz • App Android • Streaming SSL",
-        phone: "+54 380 4294573",
-        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
-        rate: "Consultar pauta publicitaria",
-        url: "https://radioimagenchepes.com.ar/",
-        focus: "Creada en 1993 por Medios Imagen. Actualidad social, política, económica y bloque deportivo Sintonizate (conducción Diego Carrizo).",
-        favorite: false
-      },
-      {
-        id: "chepes-activa-1007",
-        name: "Radio Activa 100.7 Chepes",
-        category: "Radio FM / Web",
-        platform: "FM 100.7 MHz • App Android • Facebook / Instagram",
-        phone: "+54 3821 452015",
-        address: "Av. San Martín 302, Chepes, La Rioja",
-        rate: "Consultar espacios comerciales y sorteos",
-        url: "https://www.instagram.com/radioactiva100.7chepes/",
-        focus: "Medio radial y productora audiovisual de Rosario Vera Peñaloza. Cobertura deportiva (fútbol, pádel, ciclismo, newcom) y programas como Dale Play.",
-        favorite: false
-      },
-      {
-        id: "chepes-cronista",
+        id: "3",
         name: "El Cronista Chepes",
         category: "Portal Digital",
-        platform: "Diario Digital Web • Facebook (@ElCronistaChepes)",
+        platform: "Web y Facebook",
         phone: "",
-        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
-        rate: "Consultar banners web y publicaciones",
+        address: "Chepes, La Rioja",
+        rate: "Banners y publinotas (consultar)",
         url: "https://elcronistachepes.com.ar/",
-        focus: "Portal digital de noticias de Chepes y los Llanos Riojanos. Actualidad local, regional, policial, institucional y cultura.",
+        focus: "Primer diario digital de los Llanos Riojanos: política, policiales, obras y alertas viales.",
         favorite: true
       },
       {
-        id: "chepes-canal5",
+        id: "4",
+        name: "TVOCHO (Sección Chepes)",
+        category: "Portal Digital",
+        platform: "tvocho.ar",
+        phone: "",
+        address: "La Rioja / Cobertura Chepes",
+        rate: "Consultar",
+        url: "https://tvocho.ar/",
+        focus: "Portal provincial con cobertura en vivo de noticias del Departamento Rosario Vera Peñaloza.",
+        favorite: false
+      },
+      {
+        id: "5",
+        name: "Ámbito Noticias Chepes",
+        category: "Portal Digital",
+        platform: "Instagram (@ambito_noticias_chepes) y FB",
+        phone: "",
+        address: "Chepes, La Rioja",
+        rate: "Historias y posts patrocinados",
+        url: "https://www.instagram.com/ambito_noticias_chepes/",
+        focus: "Medio nativo digital enfocado en información al instante, policiales y reclamos vecinales.",
+        favorite: false
+      },
+      {
+        id: "6",
+        name: "CRV Noticias",
+        category: "Portal Digital",
+        platform: "Facebook Oficial",
+        phone: "",
+        address: "Chepes, La Rioja",
+        rate: "Consultar",
+        url: "https://www.facebook.com/CRVNoticias/",
+        focus: "Actualidad departamental, alertas meteorológicas y cobertura comunitaria.",
+        favorite: false
+      },
+      {
+        id: "7",
+        name: "Radio Metro Chepes",
+        category: "Radio FM / Web",
+        platform: "FM 107.7 MHz, Web y Radio Metro TV",
+        phone: "+54 380 4524639",
+        address: "Chepes, La Rioja",
+        rate: "Pauta radial y audiovisual",
+        url: "https://www.radiometrochepes.com.ar/",
+        focus: "Entrevistas políticas diarias (Mañanas de Metro), actualidad y transmisión audiovisual.",
+        favorite: true
+      },
+      {
+        id: "8",
+        name: "Radio del Sur 91.9 FM",
+        category: "Radio FM / Web",
+        platform: "91.9 / 91.5 FM y Streaming Web",
+        phone: "+54 9 3821 457272",
+        address: "Av. San Martín (RN 141) 1042, Chepes, La Rioja",
+        rate: "Consultar",
+        url: "https://www.radiodelsur919.com.ar/",
+        focus: "Emisora histórica del sur riojano con noticias, exteriores en vivo, campo y folklore.",
+        favorite: false
+      },
+      {
+        id: "9",
+        name: "FM La Tusca",
+        category: "Radio FM / Web",
+        platform: "Radio Comunitaria y Web",
+        phone: "03821-496261",
+        address: "Francisco Belindo Fernández S/N (e/ M. Moreno e Yrigoyen), Chepes",
+        rate: "Espacios comunitarios / consultar",
+        url: "https://radiolatusca.wordpress.com/",
+        focus: "Comunicación popular, alternativa y articulación con organizaciones sociales.",
+        favorite: false
+      },
+      {
+        id: "10",
+        name: "FM Imagen 89.7",
+        category: "Radio FM / Web",
+        platform: "89.7 MHz / App Android / Web",
+        phone: "+54 380 4294573",
+        address: "Chepes, La Rioja",
+        rate: "Consultar",
+        url: "https://radioimagenchepes.com.ar/",
+        focus: "Programación musical, entretenimiento, actualidad departamental e información deportiva.",
+        favorite: false
+      },
+      {
+        id: "11",
+        name: "Radio Activa 100.7 Chepes",
+        category: "Radio FM / Web",
+        platform: "100.7 MHz / App Móvil / Redes",
+        phone: "03821-452015",
+        address: "Av. San Martín 302, Chepes, La Rioja",
+        rate: "Consultar pauta y sorteos",
+        url: "https://www.facebook.com/radioactiva1007chepes/",
+        focus: "Medio radial y productora audiovisual de Rosario Vera Peñaloza con programación musical, deportes y programas como Dale Play.",
+        favorite: false
+      },
+      {
+        id: "12",
+        name: "Radio María Chepes",
+        category: "Radio FM / Web",
+        platform: "98.9 MHz",
+        phone: "",
+        address: "Chepes, La Rioja",
+        rate: "Sin pauta comercial",
+        url: "https://radiomaria.org.ar/frecuencias/chepes/",
+        focus: "Repetidora local de programación religiosa, educativa y comunitaria.",
+        favorite: false
+      },
+      {
+        id: "13",
+        name: "Magma Stream",
+        category: "Streaming / TV",
+        platform: "YouTube (@MAGMASTREAM) y Facebook",
+        phone: "3821-496313",
+        address: "Stream House, Chepes",
+        rate: "Auspicio en vivo y menciones",
+        url: "https://www.youtube.com/@MAGMASTREAM",
+        focus: "Primer canal de streaming de Chepes con creadores locales, entrevistas y entretenimiento.",
+        favorite: true
+      },
+      {
+        id: "14",
         name: "Canal 5 TV Chepes",
         category: "Streaming / TV",
-        platform: "TV Online • YouTube • Facebook Live",
+        platform: "canal5tvchepes.com.ar",
         phone: "",
-        address: "Chepes, La Rioja, Argentina",
-        rate: "Consultar spots audiovisuales",
+        address: "Chepes, La Rioja",
+        rate: "Spots televisivos (consultar)",
         url: "https://canal5tvchepes.com.ar/",
-        focus: "Canal de televisión online local de Chepes con programación comunitaria, eventos y transmisiones en directo.",
+        focus: "Señal de televisión local por internet con programación generalista y eventos.",
+        favorite: false
+      },
+      {
+        id: "15",
+        name: "Chepes RVP Audiovisual",
+        category: "Streaming / TV",
+        platform: "YouTube (Chepes RVP)",
+        phone: "",
+        address: "Chepes, La Rioja",
+        rate: "Consultar",
+        url: "https://www.youtube.com/channel/UC3FtFTr_IhheTSwmVefWwWw",
+        focus: "Registro audiovisual de actos institucionales, cultura y acontecimientos locales.",
+        favorite: false
+      },
+      {
+        id: "16",
+        name: "Raúl Peñaloza",
+        category: "Periodista / Corresponsal",
+        platform: "Corresponsal Multiplataforma Fénix",
+        phone: "",
+        address: "Chepes, La Rioja",
+        rate: "Cobertura periodística",
+        url: "https://www.fenix951.com.ar/",
+        focus: "Móvil y crónicas diarias desde Chepes sobre clima, política y actualidad para toda la provincia.",
+        favorite: false
+      },
+      {
+        id: "17",
+        name: "Horacio 'Archí' Torres",
+        category: "Periodista / Corresponsal",
+        platform: "Medios locales y regionales",
+        phone: "",
+        address: "Chepes, La Rioja",
+        rate: "Consultar",
+        url: "",
+        focus: "Periodista y comunicador social con amplia trayectoria en coberturas de Chepes.",
+        favorite: false
+      },
+      {
+        id: "18",
+        name: "César Casco",
+        category: "Periodista / Corresponsal",
+        platform: "Periodismo Deportivo (El Parlantito del Gol)",
+        phone: "",
+        address: "Chepes / La Rioja",
+        rate: "Consultar",
+        url: "https://www.youtube.com/channel/UCy2K8OX9rmKgQOFNmswZRLA",
+        focus: "Periodista oriundo de Chepes especializado en deportes provinciales y coberturas nacionales.",
+        favorite: false
+      },
+      {
+        id: "19",
+        name: "Conociendo Chepes",
+        category: "Creador / Influencer",
+        platform: "Instagram y TikTok (@conociendo.chepes)",
+        phone: "",
+        address: "Chepes, La Rioja",
+        rate: "Canjes y difusión turística",
+        url: "https://www.instagram.com/",
+        focus: "Difusión turística, paisajes, historia urbana e identidad cultural chepeña.",
+        favorite: false
+      },
+      {
+        id: "20",
+        name: "Guía Comercial y Eventos Chepes",
+        category: "Creador / Influencer",
+        platform: "Redes Sociales Locales",
+        phone: "",
+        address: "Chepes, La Rioja",
+        rate: "Publicaciones destacadas",
+        url: "",
+        focus: "Difusión de comercios, emprendedores, agenda cultural y actividades del departamento.",
         favorite: false
       }
     ];
@@ -939,8 +1083,8 @@
       "Creadores / Influencers": ["Creador / Influencer", "Creadores / Influencers"]
     };
 
-    const STORAGE_KEY = "periferias_chepes_directory_v5";
-    const THEME_KEY = "periferias_chepes_theme_v5";
+    const STORAGE_KEY = "periferias_chepes_directory_v6";
+    const THEME_KEY = "periferias_chepes_theme_v6";
 
     let appState = {
       records: [],
@@ -960,7 +1104,11 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            appState.records = parsed;
+            appState.records = parsed.map((r, i) => ({
+              ...r,
+              id: String(r.id ?? `item-${i}`),
+              favorite: Boolean(r.favorite)
+            }));
             return;
           }
         }
@@ -993,13 +1141,17 @@
     }
 
     function getWhatsAppLink(phone) {
-      const cleanDigits = (phone || "").replace(/\D/g, "");
-      return cleanDigits ? `https://wa.me/${cleanDigits}` : null;
+      const cleanDigits = String(phone || "").replace(/\D/g, "");
+      if (!cleanDigits) return null;
+      const normalized = cleanDigits.startsWith("54")
+        ? cleanDigits
+        : "549" + cleanDigits.replace(/^0+/, "");
+      return `https://wa.me/${normalized}`;
     }
 
     /* Botón Compartir nativo con navigator.share + respaldo portapapeles */
     async function shareProfile(id) {
-      const item = appState.records.find(r => r.id === id);
+      const item = appState.records.find(r => String(r.id) === String(id));
       if (!item) return;
 
       const textLines = [
@@ -1100,7 +1252,7 @@
       favCount.textContent = totalFavs;
 
       const list = getProcessedRecords();
-      counter.textContent = `Mostrando ${list.length} registros`;
+      counter.textContent = `Mostrando ${list.length} de ${appState.records.length} registros`;
 
       if (list.length === 0) {
         container.innerHTML = `
@@ -1133,7 +1285,7 @@
                   <h3 class="card-name">${esc(item.name)}</h3>
                   <div class="card-platform">${esc(item.platform)}</div>
                 </div>
-                <button type="button" class="fav-btn ${item.favorite ? "is-fav" : ""}" onclick="toggleFavorite('${item.id}')" title="Marcar favorito" aria-label="Favorito">
+                <button type="button" class="fav-btn ${item.favorite ? "is-fav" : ""}" onclick="toggleFavorite('${esc(item.id)}')" title="Marcar favorito" aria-label="Favorito">
                   <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </button>
               </div>
@@ -1149,9 +1301,9 @@
             <div class="card-actions">
               ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
               ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Enlace ↗</a>` : ""}
-              <button type="button" class="btn-sm" onclick="shareProfile('${item.id}')" title="Compartir ficha">Compartir</button>
-              <button type="button" class="btn-sm" onclick="openEditModal('${item.id}')" title="Editar">Editar</button>
-              <button type="button" class="btn-sm" onclick="removeRecord('${item.id}')" title="Eliminar">✕</button>
+              <button type="button" class="btn-sm" onclick="shareProfile('${esc(item.id)}')" title="Compartir ficha">Compartir</button>
+              <button type="button" class="btn-sm" onclick="openEditModal('${esc(item.id)}')" title="Editar">Editar</button>
+              <button type="button" class="btn-sm" onclick="removeRecord('${esc(item.id)}')" title="Eliminar">✕</button>
             </div>
           </article>
         `;
@@ -1166,7 +1318,7 @@
         return `
           <tr>
             <td>
-              <button type="button" class="fav-btn ${item.favorite ? "is-fav" : ""}" onclick="toggleFavorite('${item.id}')" title="Favorito">
+              <button type="button" class="fav-btn ${item.favorite ? "is-fav" : ""}" onclick="toggleFavorite('${esc(item.id)}')" title="Favorito">
                 <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </button>
             </td>
@@ -1185,9 +1337,9 @@
             <td>
               <div class="table-actions">
                 ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WA</a>` : ""}
-                <button type="button" class="btn-sm" onclick="shareProfile('${item.id}')" title="Compartir">Compartir</button>
-                <button type="button" class="btn-sm" onclick="openEditModal('${item.id}')" title="Editar">Editar</button>
-                <button type="button" class="btn-sm" onclick="removeRecord('${item.id}')" title="Eliminar">✕</button>
+                <button type="button" class="btn-sm" onclick="shareProfile('${esc(item.id)}')" title="Compartir">Compartir</button>
+                <button type="button" class="btn-sm" onclick="openEditModal('${esc(item.id)}')" title="Editar">Editar</button>
+                <button type="button" class="btn-sm" onclick="removeRecord('${esc(item.id)}')" title="Eliminar">✕</button>
               </div>
             </td>
           </tr>
@@ -1230,7 +1382,7 @@
        4. CRUD Y FAVORITOS
        ========================================================================== */
     function toggleFavorite(id) {
-      const idx = appState.records.findIndex(r => r.id === id);
+      const idx = appState.records.findIndex(r => String(r.id) === String(id));
       if (idx === -1) return;
       appState.records[idx].favorite = !appState.records[idx].favorite;
       saveRecords();
@@ -1239,10 +1391,10 @@
     }
 
     function removeRecord(id) {
-      const target = appState.records.find(r => r.id === id);
+      const target = appState.records.find(r => String(r.id) === String(id));
       if (!target) return;
       if (!confirm(`¿Eliminar "${target.name}" del directorio?`)) return;
-      appState.records = appState.records.filter(r => r.id !== id);
+      appState.records = appState.records.filter(r => String(r.id) !== String(id));
       saveRecords();
       render();
       showToast("Registro eliminado");
@@ -1260,7 +1412,7 @@
     }
 
     function openEditModal(id) {
-      const item = appState.records.find(r => r.id === id);
+      const item = appState.records.find(r => String(r.id) === String(id));
       if (!item) return;
       document.getElementById("modal-heading").textContent = "Editar Medio o Perfil";
       document.getElementById("f-id").value = item.id;
@@ -1296,7 +1448,7 @@
       if (!entry.name || !entry.platform || !entry.focus) return;
 
       if (id) {
-        const idx = appState.records.findIndex(r => r.id === id);
+        const idx = appState.records.findIndex(r => String(r.id) === String(id));
         if (idx !== -1) {
           appState.records[idx] = { ...appState.records[idx], ...entry };
           showToast("Registro actualizado");
@@ -1371,7 +1523,7 @@
           }
 
           appState.records = rows.map((r, i) => ({
-            id: r.id || `imp-${Date.now()}-${i}`,
+            id: String(r.id ?? `imp-${Date.now()}-${i}`),
             name: String(r.name || r.nombre || "Sin nombre").trim(),
             category: String(r.category || r.categoria || "Portal Digital").trim(),
             platform: String(r.platform || r.plataforma || "").trim(),
