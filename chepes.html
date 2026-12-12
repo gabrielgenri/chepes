@@ -895,7 +895,7 @@
         id: "6",
         name: "CRV Noticias",
         category: "Portal Digital",
-        platform: "Facebook Oficial",
+        platform: "Facebook Oficial (@CRVNoticias)",
         phone: "",
         address: "Chepes, La Rioja",
         rate: "Consultar",
@@ -955,7 +955,7 @@
         id: "11",
         name: "Radio Activa 100.7 Chepes",
         category: "Radio FM / Web",
-        platform: "100.7 MHz / App Móvil / Instagram y FB",
+        platform: "100.7 MHz / App Móvil / Instagram (@radioactiva100.7chepes)",
         phone: "03821-452015",
         address: "Av. San Martín 302, Chepes, La Rioja",
         rate: "Consultar pauta y sorteos",
@@ -1027,7 +1027,7 @@
         id: "17",
         name: "Antonio Carrizo",
         category: "Periodista / Corresponsal",
-        platform: "El Cronista Chepes • Corresponsal Medios Rioja",
+        platform: "El Cronista Chepes • Facebook (@antonio.carrizo.9)",
         phone: "",
         address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
         rate: "Cobertura periodística y prensa",
@@ -1099,7 +1099,7 @@
         id: "23",
         name: "Prensa Municipio Rosario Vera Peñaloza",
         category: "Portal Digital",
-        platform: "Web (rvp.gob.ar) • Facebook (@MunicipiodeChepes) • IG",
+        platform: "Web (rvp.gob.ar) • Facebook (@MunicipiodeChepes)",
         phone: "",
         address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
         rate: "Comunicación institucional",
@@ -1131,8 +1131,8 @@
       "Creadores / Influencers": ["Creador / Influencer", "Creadores / Influencers"]
     };
 
-    const STORAGE_KEY = "periferias_chepes_directory_v7";
-    const THEME_KEY = "periferias_chepes_theme_v7";
+    const STORAGE_KEY = "periferias_chepes_directory_v8";
+    const THEME_KEY = "periferias_chepes_theme_v8";
 
     let appState = {
       records: [],
@@ -1197,51 +1197,60 @@
       return `https://wa.me/${normalized}`;
     }
 
-    /* Botón Compartir nativo con navigator.share + respaldo portapapeles */
-    async function shareProfile(id) {
-      const item = appState.records.find(r => String(r.id) === String(id));
-      if (!item) return;
-
-      const textLines = [
-        `📡 *${item.name}* (${item.category})`,
-        item.platform ? `🎙️ Plataforma: ${item.platform}` : "",
-        item.phone ? `📞 Contacto: ${item.phone}` : "",
-        item.address ? `📍 Ubicación: ${item.address}` : "",
-        item.rate ? `💲 Tarifa/Pauta: ${item.rate}` : "",
-        item.url ? `🔗 Enlace: ${item.url}` : "",
-        item.focus ? `📝 Enfoque: ${item.focus}` : "",
-        "— Periferias · Medios y Comunicadores de Chepes, La Rioja"
-      ].filter(Boolean);
-
-      const fullText = textLines.join("\n");
-
-      if (navigator.share) {
-        try {
-          const sharePayload = {
-            title: `${item.name} — Periferias Chepes`,
-            text: fullText
-          };
-          if (item.url && item.url.startsWith("http")) {
-            sharePayload.url = item.url;
-          }
-          await navigator.share(sharePayload);
-          showToast("Perfil compartido");
-        } catch (err) {
-          if (err.name !== "AbortError") {
-            copyToClipboardFallback(fullText);
-          }
-        }
-      } else {
-        copyToClipboardFallback(fullText);
-      }
-    }
-
-    async function copyToClipboardFallback(text) {
+    /* Extrae el nombre de usuario (@usuario) si la URL es una red social, o etiqueta Web */
+    function formatLinkButtonLabel(url, fallback = "Web ↗") {
+      if (!url) return fallback;
       try {
-        await navigator.clipboard.writeText(text);
-        showToast("Ficha copiada al portapapeles");
+        const parsed = new URL(url);
+        const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+        const segments = parsed.pathname.split("/").filter(Boolean);
+
+        if (host.includes("instagram.com")) {
+          const user = segments[0];
+          if (user && !["p", "reel", "reels", "explore", "stories"].includes(user.toLowerCase())) {
+            return `IG @${user.replace(/^@/, "")} ↗`;
+          }
+          return "Instagram ↗";
+        }
+
+        if (host.includes("facebook.com") || host.includes("fb.com")) {
+          const user = segments[0];
+          if (user && !["watch", "share", "groups", "events", "profile.php", "pages"].includes(user.toLowerCase())) {
+            return `FB @${user.replace(/^@/, "")} ↗`;
+          }
+          return "Facebook ↗";
+        }
+
+        if (host.includes("youtube.com") || host.includes("youtu.be")) {
+          const first = segments[0];
+          if (first && first.startsWith("@")) {
+            return `YT ${first} ↗`;
+          }
+          if (first === "c" || first === "user") {
+            return segments[1] ? `YT @${segments[1]} ↗` : "YouTube ↗";
+          }
+          return "YouTube ↗";
+        }
+
+        if (host.includes("tiktok.com")) {
+          const user = segments.find(s => s.startsWith("@")) || segments[0];
+          if (user) {
+            return `TikTok @${user.replace(/^@/, "")} ↗`;
+          }
+          return "TikTok ↗";
+        }
+
+        if (host.includes("x.com") || host.includes("twitter.com")) {
+          const user = segments[0];
+          if (user && !["i", "intent", "search", "hashtag"].includes(user.toLowerCase())) {
+            return `X @${user.replace(/^@/, "")} ↗`;
+          }
+          return "X / Twitter ↗";
+        }
+
+        return fallback;
       } catch {
-        showToast("No se pudo compartir automáticamente");
+        return fallback;
       }
     }
 
@@ -1322,6 +1331,7 @@
     function renderCards(container, list) {
       const cardsHtml = list.map((item, idx) => {
         const waLink = getWhatsAppLink(item.phone);
+        const linkLabel = formatLinkButtonLabel(item.url, "Web / Red ↗");
         const delay = Math.min(idx * 20, 220);
 
         return `
@@ -1348,8 +1358,7 @@
 
             <div class="card-actions">
               ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
-              ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Enlace ↗</a>` : ""}
-              <button type="button" class="btn-sm" onclick="shareProfile('${esc(item.id)}')" title="Compartir ficha">Compartir</button>
+              ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(linkLabel)}</a>` : ""}
               <button type="button" class="btn-sm" onclick="openEditModal('${esc(item.id)}')" title="Editar">Editar</button>
               <button type="button" class="btn-sm" onclick="removeRecord('${esc(item.id)}')" title="Eliminar">✕</button>
             </div>
@@ -1363,6 +1372,7 @@
     function renderTable(container, list) {
       const rowsHtml = list.map(item => {
         const waLink = getWhatsAppLink(item.phone);
+        const linkLabel = formatLinkButtonLabel(item.url, "Web ↗");
         return `
           <tr>
             <td>
@@ -1380,12 +1390,11 @@
             <td>${esc(item.rate || "—")}</td>
             <td style="max-width:260px;">${esc(item.focus)}</td>
             <td>
-              ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Visitar ↗</a>` : "—"}
+              ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(linkLabel)}</a>` : "—"}
             </td>
             <td>
               <div class="table-actions">
-                ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WA</a>` : ""}
-                <button type="button" class="btn-sm" onclick="shareProfile('${esc(item.id)}')" title="Compartir">Compartir</button>
+                ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
                 <button type="button" class="btn-sm" onclick="openEditModal('${esc(item.id)}')" title="Editar">Editar</button>
                 <button type="button" class="btn-sm" onclick="removeRecord('${esc(item.id)}')" title="Eliminar">✕</button>
               </div>
@@ -1406,7 +1415,7 @@
                 <th>Contacto / Dirección</th>
                 <th>Tarifa / Pauta</th>
                 <th>Enfoque / Staff</th>
-                <th>Enlaces</th>
+                <th>Web / Red</th>
                 <th>Acciones</th>
               </tr>
             </thead>
