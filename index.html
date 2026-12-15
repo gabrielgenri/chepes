@@ -1,1751 +1,1004 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#111111" />
-  <meta name="description" content="Periferias — Directorio interactivo de medios de comunicación, radios, streaming, periodistas e influencers de Chepes, La Rioja." />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Periferias" />
-  <title>Periferias, La Rioja</title>
-  <link rel="manifest" href="./manifest.json" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MonitorV3.2</title>
   <style>
-    /* ==========================================================================
-       VARIABLES DE DISEÑO EN ESCALA DE GRISES (MODO OSCURO POR DEFECTO / CLARO)
-       ========================================================================== */
     :root {
-      --bg-app: #f4f4f5;
-      --bg-surface: #ffffff;
-      --bg-surface-alt: #fafafa;
-      --bg-elevated: #e4e4e7;
-      --border-color: #d4d4d8;
-      --border-strong: #a1a1aa;
-      --text-primary: #111111;
-      --text-secondary: #52525b;
-      --text-muted: #71717a;
-      --accent: #111111;
-      --accent-contrast: #ffffff;
-      --accent-hover: #27272a;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
-      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.16);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --err: #b91c1c;
+      --radius: 12px;
     }
-
-    [data-theme="dark"] {
-      --bg-app: #09090b;
-      --bg-surface: #111111;
-      --bg-surface-alt: #18181b;
-      --bg-elevated: #27272a;
-      --border-color: #27272a;
-      --border-strong: #3f3f46;
-      --text-primary: #f4f4f5;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-      --accent: #ffffff;
-      --accent-contrast: #111111;
-      --accent-hover: #e4e4e7;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
-      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.55);
-      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.75);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-app);
-      color: var(--text-primary);
-      line-height: 1.5;
-      transition: background-color var(--transition), color var(--transition);
-      padding-bottom: 4.5rem;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
     }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.96) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .animate-in {
-      animation: fadeSlideUp 0.26s ease forwards;
-    }
-
-    /* ==========================================================================
-       HEADER SUPERIOR
-       ========================================================================== */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      box-shadow: var(--shadow-sm);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
     }
-
-    .header-inner {
-      max-width: 1200px;
+    .topbar {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0.9rem 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 10px;
     }
-
-    .brand {
+    .brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 8px;
     }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
+    .tabs {
+      max-width: 1120px;
+      margin: 10px auto 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main {
+      max-width: 1120px;
+      margin: 16px auto 56px;
+      padding: 0 16px;
+    }
+    .alert {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .kpis {
       display: grid;
-      place-items: center;
-      background: #111111;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
-
-    .brand-icon svg {
-      width: 100%;
-      height: 100%;
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
     }
-
-    .brand-title h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+    .kpi strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--primary);
     }
-
-    .brand-title p {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
+    .kpi span {
+      font-size: 0.75rem;
+      color: var(--muted);
     }
-
-    .header-controls {
+    .filters {
       display: flex;
       flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
       align-items: center;
-      gap: 0.5rem;
     }
-
-    .pwa-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 999px;
-      background-color: var(--bg-surface-alt);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-    }
-
-    .pwa-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       BOTONES E INPUTS
-       ========================================================================== */
-    button, .btn {
-      font-family: inherit;
+    .search-box {
+      flex: 1 1 220px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       font-size: 0.84rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-surface-alt);
-      color: var(--text-primary);
-      padding: 0.48rem 0.8rem;
+      background: var(--surface);
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      transition: all var(--transition);
-      text-decoration: none;
-      white-space: nowrap;
     }
-
-    button:hover, .btn:hover {
-      background-color: var(--bg-elevated);
-      border-color: var(--border-strong);
+    .pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
     }
-
-    button:active, .btn:active {
-      transform: scale(0.97);
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
     }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      color: var(--accent-contrast);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-sm {
-      padding: 0.35rem 0.6rem;
-      font-size: 0.78rem;
-    }
-
-    .btn-icon {
-      padding: 0.42rem;
-      width: 34px;
-      height: 34px;
-    }
-
-    .icon {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex-shrink: 0;
-    }
-
-    /* ==========================================================================
-       CONTENEDOR PRINCIPAL Y BARRA DE FILTROS
-       ========================================================================== */
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 1rem;
-    }
-
-    .panel {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 0.9rem;
-      margin-bottom: 1rem;
-      box-shadow: var(--shadow-sm);
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 0.8rem;
-    }
-
-    .controls-top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
       justify-content: space-between;
     }
-
-    .search-wrap {
-      position: relative;
-      flex: 1 1 250px;
-    }
-
-    .search-wrap svg {
-      position: absolute;
-      left: 0.75rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    input[type="text"], input[type="tel"], input[type="url"], select, textarea {
+    .card img {
       width: 100%;
-      font-family: inherit;
-      font-size: 0.86rem;
-      padding: 0.5rem 0.75rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-surface-alt);
-      color: var(--text-primary);
-      transition: border-color var(--transition);
+      height: 165px;
+      object-fit: cover;
+      background: #e2e8f0;
     }
-
-    .search-wrap input {
-      padding-left: 2.2rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--text-primary);
-    }
-
-    .right-controls {
+    .card-body { padding: 14px; }
+    .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 6px;
       align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
-
-    .right-controls select {
-      width: auto;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background-color: var(--bg-surface-alt);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 2px;
-    }
-
-    .segmented button {
+    .source-link {
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
       border: none;
-      background: transparent;
-      padding: 0.36rem 0.65rem;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
+      padding: 0;
+      font-size: inherit;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.7rem;
+      padding: 2px 7px;
       border-radius: 6px;
     }
-
-    .segmented button.active {
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-    }
-
-    /* Pills de Categorías */
-    .category-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .pill-btn {
-      border-radius: 999px;
-      padding: 0.34rem 0.78rem;
-      font-size: 0.78rem;
-      background-color: var(--bg-surface-alt);
-      color: var(--text-secondary);
-    }
-
-    .pill-btn.active {
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-      border-color: var(--accent);
-    }
-
-    /* Barra de herramientas de datos y contador */
-    .sub-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.6rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border-color);
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .io-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    /* ==========================================================================
-       VISTA DE TARJETAS
-       ========================================================================== */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 1rem;
-    }
-
-    .card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.85rem;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.5rem;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-    }
-
-    .card-name {
-      font-size: 1.06rem;
-      font-weight: 700;
-      margin-top: 0.4rem;
-      color: var(--text-primary);
-    }
-
-    .card-platform {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-      margin-top: 0.15rem;
-    }
-
-    .fav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      padding: 0.35rem;
-      border-radius: 50%;
-      color: var(--text-muted);
-    }
-
-    .fav-btn:hover {
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-
-    .fav-btn.is-fav {
-      color: var(--text-primary);
-    }
-
-    .fav-btn.is-fav svg {
-      fill: currentColor;
-    }
-
-    .card-body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border-color);
-      padding-top: 0.75rem;
-    }
-
-    .meta-line {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.45rem;
-    }
-
-    .meta-line strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .card-staff {
-      background-color: var(--bg-surface-alt);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 0.55rem 0.7rem;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
     .card-actions {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border-color);
+      gap: 6px;
+      background: #fafbfc;
     }
-
-    /* ==========================================================================
-       VISTA DE TABLA
-       ========================================================================== */
-    .table-container {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      overflow-x: auto;
-      box-shadow: var(--shadow-sm);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      text-align: left;
-    }
-
-    th, td {
-      padding: 0.72rem 0.8rem;
-      border-bottom: 1px solid var(--border-color);
-      vertical-align: top;
-    }
-
-    th {
-      background-color: var(--bg-surface-alt);
-      font-weight: 700;
-      font-size: 0.73rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      user-select: none;
-    }
-
-    th.sortable {
-      cursor: pointer;
-    }
-
-    th.sortable:hover {
-      color: var(--text-primary);
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background-color: var(--bg-surface-alt);
-    }
-
-    .table-actions {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: 0.3rem;
-    }
-
-    /* ==========================================================================
-       ESTADO VACÍO Y MODAL CRUD
-       ========================================================================== */
-    .empty-box {
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
       text-align: center;
-      padding: 3rem 1rem;
-      background-color: var(--bg-surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      color: var(--text-secondary);
+      color: var(--muted);
     }
-
+    .crud-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .crud-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .crud-form input, .crud-form select {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .status-ok { color: var(--ok); font-weight: 700; }
+    .status-err { color: var(--err); font-weight: 700; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(3px);
-      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      z-index: 60;
+      padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(760px, 96vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
     }
-
-    .modal-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 560px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 1.25rem;
-      box-shadow: var(--shadow-lg);
-      animation: modalPop 0.2s ease forwards;
-    }
-
     .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border-color);
+      gap: 10px;
     }
-
-    .modal-head h2 {
-      font-size: 1.05rem;
-      font-weight: 700;
+    .modal-body {
+      padding: 16px;
+      max-height: 75vh;
+      overflow-y: auto;
     }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
+    .modal-nota-card {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
     }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-group label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .modal-foot {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.5rem;
-      margin-top: 1.2rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border-color);
-    }
-
-    /* Toast */
+    .modal-nota-card:last-child { border-bottom: none; margin-bottom: 0; }
     .toast {
       position: fixed;
-      bottom: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-      padding: 0.6rem 1.1rem;
-      border-radius: 999px;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
       font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      z-index: 60;
+      z-index: 80;
       opacity: 0;
-      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
       pointer-events: none;
     }
-
     .toast.show {
-      transform: translateX(-50%) translateY(0);
       opacity: 1;
-    }
-
-    @media (max-width: 640px) {
-      .form-grid { grid-template-columns: 1fr; }
-      .right-controls { width: 100%; }
-      .right-controls select { flex: 1 1 auto; }
+      transform: translateY(0);
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="header-inner">
+    <div class="topbar">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 192 192">
-            <rect width="192" height="192" rx="36" fill="#111111"/>
-            <circle cx="96" cy="96" r="52" fill="none" stroke="#d4d4d4" stroke-width="12"/>
-            <circle cx="96" cy="96" r="22" fill="#ffffff"/>
-          </svg>
-        </div>
-        <div class="brand-title">
-          <h1>Periferias</h1>
-          <p>Departamento Rosario Vera Peñaloza</p>
-        </div>
+        <h1>MonitorV3.2</h1>
+        <p class="subtitle" id="subtituloEstado">Cargando noticias...</p>
       </div>
-
-      <div class="header-controls">
-        <span class="pwa-pill" id="pwa-status"><span class="pwa-dot"></span> PWA </span>
-
-        <button type="button" id="btn-theme" title="Alternar modo claro/oscuro">
-          <span id="theme-label">◐ Modo Claro</span>
-        </button>
-
-        <button type="button" id="btn-install" style="display:none;">
-          Instalar App
-        </button>
-
-        <button type="button" id="btn-add" class="btn-primary">
-          + Agregar Medio
-        </button>
+      <div style="display:flex; gap:8px;">
+        <a class="btn" href="./ayuda/">Ayuda</a>
+        <button class="btn" id="btnRecargar" type="button">Actualizar</button>
       </div>
     </div>
+    <nav class="tabs" id="navTabs">
+      <button class="tab active" data-tab="notas" type="button">Notas</button>
+      <button class="tab" data-tab="fuentes" type="button">Fuentes</button>
+      <button class="tab" data-tab="vinculados" type="button">Vinculado</button>
+      <button class="tab" data-tab="taxonomias" type="button">Etiquetas</button>
+    </nav>
   </header>
 
   <main>
-    <section class="panel" aria-label="Controles y filtros">
-      <div class="controls-top">
-        <div class="search-wrap">
-          <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="search-input" placeholder="Buscar por nombre, frecuencia, contacto, tarifa o enfoque..." />
-        </div>
+    <div class="alert" id="alertaSistema"></div>
 
-        <div class="right-controls">
-          <select id="sort-select" aria-label="Ordenar registros">
-            <option value="default">Orden: Predeterminado</option>
-            <option value="name-asc">Orden: Nombre (A → Z)</option>
-            <option value="name-desc">Orden: Nombre (Z → A)</option>
-            <option value="cat-asc">Orden: Categoría (A → Z)</option>
-            <option value="cat-desc">Orden: Categoría (Z → A)</option>
-          </select>
-
-          <button type="button" id="btn-fav-filter" aria-pressed="false">
-            ★ Favoritos (<span id="fav-count">0</span>)
-          </button>
-
-          <div class="segmented" role="group" aria-label="Cambiar vista">
-            <button type="button" id="btn-view-cards" class="active">Tarjetas</button>
-            <button type="button" id="btn-view-table">Tabla</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="category-pills" id="category-pills" role="tablist" aria-label="Categorías">
-        <button type="button" class="pill-btn active" data-cat="Todos">Todos</button>
-        <button type="button" class="pill-btn" data-cat="Portales Digitales">Portales Digitales</button>
-        <button type="button" class="pill-btn" data-cat="Radios FM / Web">Radios FM / Web</button>
-        <button type="button" class="pill-btn" data-cat="Streaming y TV">Streaming y TV</button>
-        <button type="button" class="pill-btn" data-cat="Periodistas">Periodistas</button>
-        <button type="button" class="pill-btn" data-cat="Creadores / Influencers">Creadores / Influencers</button>
-      </div>
-
-      <div class="sub-bar">
-        <div>
-          <strong id="counter-text">Mostrando 0 registros</strong>
-          <span> • Almacenamiento local activo • Carga masiva JSON/CSV</span>
-        </div>
-
-        <div class="io-buttons">
-          <button type="button" class="btn-sm" id="btn-import">↑ Importar</button>
-          <button type="button" class="btn-sm" id="btn-export-json">↓ JSON</button>
-          <button type="button" class="btn-sm" id="btn-export-csv">↓ CSV</button>
-          <button type="button" class="btn-sm" id="btn-restore">Restaurar</button>
-          <input type="file" id="file-input" accept=".json,.csv" style="display:none;" />
-        </div>
-      </div>
+    <section class="kpis">
+      <div class="kpi"><strong id="kpiNotas">0</strong><span>Notas consolidadas</span></div>
+      <div class="kpi"><strong id="kpiFuentes">0/0</strong><span>Fuentes activas</span></div>
+      <div class="kpi"><strong id="kpiRss">0</strong><span>Canales RSS directos</span></div>
+      <div class="kpi"><strong id="kpiVinculados">0</strong><span>Contenidos vinculados</span></div>
+      <div class="kpi"><strong id="kpiArchivos">0</strong><span>Archivos detectados</span></div>
     </section>
 
-    <section id="directory-view" aria-live="polite"></section>
+    <section class="filters" id="barraFiltros">
+      <input type="search" id="inputBusqueda" class="search-box" placeholder="Buscar por título, palabra clave o fuente..." />
+      <div id="pillsTaxonomia" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </section>
+
+    <section id="vistaContenido"></section>
   </main>
 
-  <div class="modal-backdrop" id="crud-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
-    <div class="modal-card">
+  <div class="modal-backdrop" id="modalFuente" role="dialog" aria-modal="true" aria-labelledby="modalFuenteTitulo">
+    <div class="modal-box">
       <div class="modal-head">
-        <h2 id="modal-heading">Agregar Nuevo Medio o Perfil</h2>
-        <button type="button" class="btn-icon" id="btn-close-modal" aria-label="Cerrar">✕</button>
+        <div>
+          <strong id="modalFuenteTitulo">Canal</strong>
+          <div id="modalFuenteSubtitulo" style="font-size:0.78rem; color:var(--muted);"></div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <a class="btn btn-sm" id="modalBtnWeb" href="#" target="_blank" rel="noopener noreferrer">Web</a>
+          <a class="btn btn-sm" id="modalBtnRss" href="#" target="_blank" rel="noopener noreferrer">RSS</a>
+          <button class="btn btn-sm" id="btnCerrarModal" type="button">Cerrar</button>
+        </div>
       </div>
-
-      <form id="media-form">
-        <input type="hidden" id="f-id" />
-        <div class="form-grid">
-          <div class="form-group full">
-            <label for="f-name">Nombre del medio, periodista o influencer *</label>
-            <input type="text" id="f-name" required placeholder="Ej. Radio Orión FM 88.7" />
-          </div>
-
-          <div class="form-group">
-            <label for="f-category">Categoría *</label>
-            <select id="f-category" required>
-              <option value="Portal Digital">Portal Digital</option>
-              <option value="Radio FM / Web">Radio FM / Web</option>
-              <option value="Streaming / TV">Streaming / TV</option>
-              <option value="Periodista / Corresponsal">Periodista / Corresponsal</option>
-              <option value="Creador / Influencer">Creador / Influencer</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="f-platform">Plataforma / Frecuencia / App *</label>
-            <input type="text" id="f-platform" required placeholder="Ej. FM 88.7 MHz / Web / Instagram" />
-          </div>
-
-          <div class="form-group">
-            <label for="f-phone">Teléfono / WhatsApp (solo números o con código)</label>
-            <input type="tel" id="f-phone" placeholder="Ej. +54 9 3821 420100" />
-          </div>
-
-          <div class="form-group">
-            <label for="f-address">Dirección / Ubicación</label>
-            <input type="text" id="f-address" placeholder="Ej. Centro, Chepes, La Rioja" />
-          </div>
-
-          <div class="form-group">
-            <label for="f-rate">Tarifa / Pauta Publicitaria</label>
-            <input type="text" id="f-rate" placeholder="Ej. Consultar pauta mensual" />
-          </div>
-
-          <div class="form-group">
-            <label for="f-url">URL o Enlace directo</label>
-            <input type="url" id="f-url" placeholder="https://..." />
-          </div>
-
-          <div class="form-group full">
-            <label for="f-focus">Enfoque, Programación o Staff *</label>
-            <textarea id="f-focus" rows="3" required placeholder="Descripción de programas, cobertura territorial, periodistas o audiencia..."></textarea>
-          </div>
-        </div>
-
-        <div class="modal-foot">
-          <button type="button" id="btn-cancel-modal">Cancelar</button>
-          <button type="submit" class="btn-primary">Guardar Registro</button>
-        </div>
-      </form>
+      <div class="modal-body" id="modalFuenteCuerpo"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toastAviso" role="status" aria-live="polite"></div>
 
   <script>
-    /* ==========================================================================
-       1. DATOS INICIALES PRECARGADOS (DIRECTORIO COMPLETO DE ROSARIO VERA PEÑALOZA)
-       ========================================================================== */
-    const DEFAULT_RECORDS = [
-      {
-        id: "1",
-        name: "Radio Orión FM 88.7",
-        category: "Radio FM / Web",
-        platform: "88.7 MHz y Streaming Web",
-        phone: "03821-420887",
-        address: "Av. 9 de Julio 757, Chepes, La Rioja",
-        rate: "Consultar pauta comercial",
-        url: "https://www.orionfmchepes.com.ar/",
-        focus: "Emisora local de amplia audiencia. Staff de conductores: Dagma Montivero, Marcelo Albornoz, Isabel Carrizo y Aldo Endrizzi.",
-        favorite: true
-      },
-      {
-        id: "2",
-        name: "FM del Sol 99.9",
-        category: "Radio FM / Web",
-        platform: "99.9 MHz y App Móvil Android",
-        phone: "+54 9 3821 404840",
-        address: "9 de Julio, Chepes Viejo, Chepes, La Rioja",
-        rate: "Consultar",
-        url: "https://fmdelsolchepes.com.ar/",
-        focus: "Programación musical, actualidad departamental y transmisión digital mediante su aplicación móvil.",
-        favorite: true
-      },
-      {
-        id: "3",
-        name: "El Cronista Chepes",
-        category: "Portal Digital",
-        platform: "Web y Facebook",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Banners y publinotas (consultar)",
-        url: "https://elcronistachepes.com.ar/",
-        focus: "Primer diario digital de los Llanos Riojanos: política, policiales, obras y alertas viales.",
-        favorite: true
-      },
-      {
-        id: "4",
-        name: "TVOCHO (Sección Chepes)",
-        category: "Portal Digital",
-        platform: "tvocho.ar",
-        phone: "",
-        address: "La Rioja / Cobertura Chepes",
-        rate: "Consultar",
-        url: "https://tvocho.ar/",
-        focus: "Portal provincial con cobertura en vivo de noticias del Departamento Rosario Vera Peñaloza.",
-        favorite: false
-      },
-      {
-        id: "5",
-        name: "Ámbito Noticias Chepes",
-        category: "Portal Digital",
-        platform: "Instagram (@ambito_noticias_chepes) y FB",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Historias y posts patrocinados",
-        url: "https://www.instagram.com/ambito_noticias_chepes/",
-        focus: "Medio nativo digital enfocado en información al instante, policiales y reclamos vecinales.",
-        favorite: false
-      },
-      {
-        id: "6",
-        name: "CRV Noticias",
-        category: "Portal Digital",
-        platform: "Facebook Oficial (@CRVNoticias)",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Consultar",
-        url: "https://www.facebook.com/CRVNoticias/",
-        focus: "Actualidad departamental, alertas meteorológicas y cobertura comunitaria.",
-        favorite: false
-      },
-      {
-        id: "7",
-        name: "Radio Metro Chepes",
-        category: "Radio FM / Web",
-        platform: "FM 107.7 MHz, Web y Radio Metro TV",
-        phone: "+54 380 4524639",
-        address: "Chepes, La Rioja",
-        rate: "Pauta radial y audiovisual",
-        url: "https://www.radiometrochepes.com.ar/",
-        focus: "Entrevistas políticas diarias (Mañanas de Metro), actualidad y transmisión audiovisual.",
-        favorite: true
-      },
-      {
-        id: "8",
-        name: "Radio del Sur 91.9 FM",
-        category: "Radio FM / Web",
-        platform: "91.9 / 91.5 FM y Streaming Web",
-        phone: "+54 9 3821 457272",
-        address: "Av. San Martín y Perón, Chepes, La Rioja",
-        rate: "Consultar",
-        url: "https://www.radiodelsur919.com.ar/",
-        focus: "Emisora histórica del sur riojano (Dir. Carlos Eduardo Cuello) con noticias, exteriores en vivo, campo y folklore.",
-        favorite: false
-      },
-      {
-        id: "9",
-        name: "FM La Tusca",
-        category: "Radio FM / Web",
-        platform: "Radio Comunitaria y Web",
-        phone: "03821-496261",
-        address: "Francisco Belindo Fernández S/N (e/ M. Moreno e Yrigoyen), Chepes",
-        rate: "Espacios comunitarios / consultar",
-        url: "https://radiolatusca.wordpress.com/",
-        focus: "Comunicación popular, alternativa y articulación con organizaciones sociales (AECHELAR).",
-        favorite: false
-      },
-      {
-        id: "10",
-        name: "FM Imagen 89.7",
-        category: "Radio FM / Web",
-        platform: "89.7 MHz / App Android / Web",
-        phone: "+54 380 4294573",
-        address: "Chepes, La Rioja",
-        rate: "Consultar",
-        url: "https://radioimagenchepes.com.ar/",
-        focus: "Emisora de Medios Imagen (Dir. José Luis Pérez Muñoz). Programación informativa, Buenos Días Chepes y deportes.",
-        favorite: false
-      },
-      {
-        id: "11",
-        name: "Radio Activa 100.7 Chepes",
-        category: "Radio FM / Web",
-        platform: "100.7 MHz / App Móvil / Instagram (@radioactiva100.7chepes)",
-        phone: "03821-452015",
-        address: "Av. San Martín 302, Chepes, La Rioja",
-        rate: "Consultar pauta y sorteos",
-        url: "https://www.instagram.com/radioactiva100.7chepes/",
-        focus: "Medio radial y productora audiovisual de Rosario Vera Peñaloza (Dir. Arturo Cortez) con música y deportes.",
-        favorite: false
-      },
-      {
-        id: "12",
-        name: "Radio La Voz del Pueblo FM 97.7",
-        category: "Radio FM / Web",
-        platform: "FM 97.7 MHz y Streaming Online",
-        phone: "",
-        address: "Desiderio Tello, Dpto. Rosario Vera Peñaloza, La Rioja",
-        rate: "Consultar",
-        url: "https://www.tv-argentina.com.ar/provincia/radio-la-rioja-977-voz-del-pueblo-d-tello.html",
-        focus: "Emisora local de Desiderio Tello con información comunitaria, música regional y servicio a vecinos del interior departamental.",
-        favorite: false
-      },
-      {
-        id: "13",
-        name: "Radio María Chepes",
-        category: "Radio FM / Web",
-        platform: "98.9 MHz",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Sin pauta comercial",
-        url: "https://radiomaria.org.ar/frecuencias/chepes/",
-        focus: "Repetidora local de programación religiosa, educativa y comunitaria.",
-        favorite: false
-      },
-      {
-        id: "14",
-        name: "Magma Stream",
-        category: "Streaming / TV",
-        platform: "YouTube (@MAGMASTREAM) y Facebook",
-        phone: "3821-496313",
-        address: "Stream House, Chepes",
-        rate: "Auspicio en vivo y menciones",
-        url: "https://www.youtube.com/@MAGMASTREAM",
-        focus: "Primer canal de streaming de Chepes con creadores locales, entrevistas y entretenimiento.",
-        favorite: true
-      },
-      {
-        id: "15",
-        name: "Canal 5 TV Chepes",
-        category: "Streaming / TV",
-        platform: "canal5tvchepes.com.ar",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Spots televisivos (consultar)",
-        url: "https://canal5tvchepes.com.ar/",
-        focus: "Señal de televisión local por internet con programación generalista y eventos.",
-        favorite: false
-      },
-      {
-        id: "16",
-        name: "Chepes RVP Audiovisual",
-        category: "Streaming / TV",
-        platform: "YouTube (Chepes RVP)",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Consultar",
-        url: "https://www.youtube.com/channel/UC3FtFTr_IhheTSwmVefWwWw",
-        focus: "Registro audiovisual de actos institucionales, cultura y acontecimientos locales.",
-        favorite: false
-      },
-      {
-        id: "17",
-        name: "Antonio Carrizo",
-        category: "Periodista / Corresponsal",
-        platform: "El Cronista Chepes • Facebook (@antonio.carrizo.9)",
-        phone: "",
-        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
-        rate: "Cobertura periodística y prensa",
-        url: "https://www.facebook.com/antonio.carrizo.9/",
-        focus: "Periodista, fotógrafo y director de El Cronista Chepes con más de 30 años de trayectoria en coberturas departamentales y provinciales.",
-        favorite: false
-      },
-      {
-        id: "18",
-        name: "Raúl Peñaloza",
-        category: "Periodista / Corresponsal",
-        platform: "Corresponsal Multiplataforma Fénix",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Cobertura periodística",
-        url: "https://www.fenix951.com.ar/",
-        focus: "Móvil y crónicas diarias desde Chepes sobre clima, política y actualidad para toda la provincia.",
-        favorite: false
-      },
-      {
-        id: "19",
-        name: "Horacio 'Archí' Torres",
-        category: "Periodista / Corresponsal",
-        platform: "Medios locales y regionales",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Consultar",
-        url: "",
-        focus: "Periodista y comunicador social con amplia trayectoria en coberturas de Chepes.",
-        favorite: false
-      },
-      {
-        id: "20",
-        name: "César Casco",
-        category: "Periodista / Corresponsal",
-        platform: "Periodismo Deportivo (El Parlantito del Gol)",
-        phone: "",
-        address: "Chepes / La Rioja",
-        rate: "Consultar",
-        url: "https://www.youtube.com/channel/UCy2K8OX9rmKgQOFNmswZRLA",
-        focus: "Periodista oriundo de Chepes especializado en deportes provinciales y coberturas nacionales.",
-        favorite: false
-      },
-      {
-        id: "21",
-        name: "Conociendo Chepes",
-        category: "Creador / Influencer",
-        platform: "Instagram y TikTok (@conociendo.chepes)",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Canjes y difusión turística",
-        url: "https://www.instagram.com/conociendo.chepes/",
-        focus: "Difusión turística, paisajes, postales, historia urbana e identidad cultural chepeña.",
-        favorite: false
-      },
-      {
-        id: "22",
-        name: "Turismo Rosario Vera Peñaloza",
-        category: "Creador / Influencer",
-        platform: "Instagram (@turismorvp) y Facebook (@TurismoRVP)",
-        phone: "+54 3821 409473",
-        address: "Av. 9 de Julio e/ Sarmiento y Los Andes, Chepes",
-        rate: "Promoción turística y agenda cultural",
-        url: "https://www.instagram.com/turismorvp/",
-        focus: "Difusión oficial de circuitos turísticos, Museo de los Caudillos en Villa Chepes, Sierra de Argañaraz y eventos culturales.",
-        favorite: false
-      },
-      {
-        id: "23",
-        name: "Prensa Municipio Rosario Vera Peñaloza",
-        category: "Portal Digital",
-        platform: "Web (rvp.gob.ar) • Facebook (@MunicipiodeChepes)",
-        phone: "",
-        address: "Chepes, Dpto. Rosario Vera Peñaloza, La Rioja",
-        rate: "Comunicación institucional",
-        url: "https://www.facebook.com/MunicipiodeChepes/",
-        focus: "Canal oficial de comunicación departamental con información de servicios, obras y actividades en Chepes, Desiderio Tello y parajes rurales.",
-        favorite: false
-      },
-      {
-        id: "24",
-        name: "Guía Comercial y Eventos Chepes",
-        category: "Creador / Influencer",
-        platform: "Redes Sociales Locales",
-        phone: "",
-        address: "Chepes, La Rioja",
-        rate: "Publicaciones destacadas",
-        url: "",
-        focus: "Difusión de comercios, emprendedores, agenda cultural y actividades del departamento.",
-        favorite: false
-      }
-    ];
+    const STORAGE_KEY = "monitor_v3_fuentes_local";
+    const copyRegistry = new Map();
 
-    /* Mapeo entre pestañas de filtro y valores de categoría */
-    const CATEGORY_FILTER_MAP = {
-      "Todos": null,
-      "Portales Digitales": ["Portal Digital", "Portales Digitales"],
-      "Radios FM / Web": ["Radio FM / Web", "Radios FM / Web"],
-      "Streaming y TV": ["Streaming / TV", "Streaming y TV"],
-      "Periodistas": ["Periodista / Corresponsal", "Periodistas"],
-      "Creadores / Influencers": ["Creador / Influencer", "Creadores / Influencers"]
+    const state = {
+      tab: "notas",
+      taxonomia: "Todas",
+      categoria: "Todas",
+      busqueda: "",
+      editIndex: null,
+      fuentesConfig: { sitios: [], taxonomias: [] },
+      noticiasData: { notas: [], contenidos_vinculados: [], archivos_detectados: [] }
     };
 
-    const STORAGE_KEY = "periferias_chepes_directory_v8";
-    const THEME_KEY = "periferias_chepes_theme_v8";
-
-    let appState = {
-      records: [],
-      search: "",
-      categoryTab: "Todos",
-      sort: "default",
-      onlyFavs: false,
-      view: "cards"
-    };
-
-    /* ==========================================================================
-       2. ALMACENAMIENTO LOCAL Y UTILIDADES
-       ========================================================================== */
-    function loadRecords() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            appState.records = parsed.map((r, i) => ({
-              ...r,
-              id: String(r.id ?? `item-${i}`),
-              favorite: Boolean(r.favorite)
-            }));
-            return;
-          }
-        }
-      } catch (err) {
-        console.error("Error cargando localStorage:", err);
-      }
-      appState.records = structuredClone(DEFAULT_RECORDS);
-      saveRecords();
-    }
-
-    function saveRecords() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.records));
-    }
-
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    function esc(str = "") {
-      return String(str)
+    function escaparHtml(valor) {
+      return String(valor ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function getWhatsAppLink(phone) {
-      const cleanDigits = String(phone || "").replace(/\D/g, "");
-      if (!cleanDigits) return null;
-      const normalized = cleanDigits.startsWith("54")
-        ? cleanDigits
-        : "549" + cleanDigits.replace(/^0+/, "");
-      return `https://wa.me/${normalized}`;
+    function registrarTextoCopia(clave, texto) {
+      copyRegistry.set(String(clave), String(texto ?? ""));
+      return String(clave);
     }
 
-    /* Extrae el nombre de usuario (@usuario) si la URL es una red social, o etiqueta Web */
-    function formatLinkButtonLabel(url, fallback = "Web ↗") {
-      if (!url) return fallback;
-      try {
-        const parsed = new URL(url);
-        const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
-        const segments = parsed.pathname.split("/").filter(Boolean);
+    function mostrarToast(mensaje) {
+      const el = document.getElementById("toastAviso");
+      if (!el) return;
+      el.textContent = mensaje;
+      el.classList.add("show");
+      clearTimeout(mostrarToast._timer);
+      mostrarToast._timer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
 
-        if (host.includes("instagram.com")) {
-          const user = segments[0];
-          if (user && !["p", "reel", "reels", "explore", "stories"].includes(user.toLowerCase())) {
-            return `IG @${user.replace(/^@/, "")} ↗`;
-          }
-          return "Instagram ↗";
-        }
-
-        if (host.includes("facebook.com") || host.includes("fb.com")) {
-          const user = segments[0];
-          if (user && !["watch", "share", "groups", "events", "profile.php", "pages"].includes(user.toLowerCase())) {
-            return `FB @${user.replace(/^@/, "")} ↗`;
-          }
-          return "Facebook ↗";
-        }
-
-        if (host.includes("youtube.com") || host.includes("youtu.be")) {
-          const first = segments[0];
-          if (first && first.startsWith("@")) {
-            return `YT ${first} ↗`;
-          }
-          if (first === "c" || first === "user") {
-            return segments[1] ? `YT @${segments[1]} ↗` : "YouTube ↗";
-          }
-          return "YouTube ↗";
-        }
-
-        if (host.includes("tiktok.com")) {
-          const user = segments.find(s => s.startsWith("@")) || segments[0];
-          if (user) {
-            return `TikTok @${user.replace(/^@/, "")} ↗`;
-          }
-          return "TikTok ↗";
-        }
-
-        if (host.includes("x.com") || host.includes("twitter.com")) {
-          const user = segments[0];
-          if (user && !["i", "intent", "search", "hashtag"].includes(user.toLowerCase())) {
-            return `X @${user.replace(/^@/, "")} ↗`;
-          }
-          return "X / Twitter ↗";
-        }
-
-        return fallback;
-      } catch {
-        return fallback;
+    async function copiarTexto(texto, etiqueta = "Contenido") {
+      const contenido = String(texto ?? "").trim();
+      if (!contenido) {
+        mostrarToast("No hay contenido para copiar");
+        return false;
       }
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(contenido);
+          mostrarToast(`${etiqueta} copiado al portapapeles`);
+          return true;
+        }
+      } catch (_) {}
+
+      try {
+        const area = document.createElement("textarea");
+        area.value = contenido;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "-9999px";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        if (ok) {
+          mostrarToast(`${etiqueta} copiado al portapapeles`);
+          return true;
+        }
+      } catch (_) {}
+
+      mostrarToast("No se pudo copiar automáticamente");
+      return false;
     }
 
-    /* ==========================================================================
-       3. FILTRADO, ORDENAMIENTO Y RENDERIZADO
-       ========================================================================== */
-    function getProcessedRecords() {
-      const query = appState.search.trim().toLowerCase();
-      const allowedCats = CATEGORY_FILTER_MAP[appState.categoryTab];
+    function abrirModalFuente(fuenteRef) {
+      const sitios = state.fuentesConfig.sitios || [];
+      const notas = state.noticiasData.notas || [];
+      const refNorm = String(fuenteRef ?? "").trim().toLowerCase();
 
-      const filtered = appState.records.filter(item => {
-        if (appState.onlyFavs && !item.favorite) return false;
-        if (allowedCats && !allowedCats.includes(item.category)) return false;
+      const fuente = sitios.find(
+        (s) => String(s.id || "").toLowerCase() === refNorm || String(s.nombre || "").trim().toLowerCase() === refNorm
+      ) || {
+        id: refNorm || "fuente",
+        nombre: String(fuenteRef || "Canal"),
+        categoria: "Fuente",
+        localidad: "La Rioja",
+        url_web: "",
+        url_rss: "",
+        ultimo_error: ""
+      };
 
-        if (!query) return true;
-        const searchable = [
-          item.name,
-          item.category,
-          item.platform,
-          item.phone,
-          item.address,
-          item.rate,
-          item.focus,
-          item.url
-        ].join(" ").toLowerCase();
-
-        return searchable.includes(query);
+      const notasCanal = notas.filter((n) => {
+        const matchId = fuente.id && String(n.fuente_id || "").toLowerCase() === String(fuente.id).toLowerCase();
+        const matchNombre = String(n.fuente_nombre || "").trim().toLowerCase() === String(fuente.nombre || "").trim().toLowerCase();
+        return matchId || matchNombre;
       });
 
-      const sorted = [...filtered];
-      if (appState.sort === "name-asc") {
-        sorted.sort((a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" }));
-      } else if (appState.sort === "name-desc") {
-        sorted.sort((a, b) => b.name.localeCompare(a.name, "es", { sensitivity: "base" }));
-      } else if (appState.sort === "cat-asc") {
-        sorted.sort((a, b) => {
-          const c = a.category.localeCompare(b.category, "es", { sensitivity: "base" });
-          return c !== 0 ? c : a.name.localeCompare(b.name, "es", { sensitivity: "base" });
-        });
-      } else if (appState.sort === "cat-desc") {
-        sorted.sort((a, b) => {
-          const c = b.category.localeCompare(a.category, "es", { sensitivity: "base" });
-          return c !== 0 ? c : a.name.localeCompare(b.name, "es", { sensitivity: "base" });
-        });
+      const modal = document.getElementById("modalFuente");
+      document.getElementById("modalFuenteTitulo").textContent = fuente.nombre;
+      document.getElementById("modalFuenteSubtitulo").textContent =
+        `${fuente.categoria || "Fuente"} · ${fuente.localidad || "La Rioja"} · ${notasCanal.length} notas`;
+
+      const btnWeb = document.getElementById("modalBtnWeb");
+      const btnRss = document.getElementById("modalBtnRss");
+
+      if (fuente.url_web) {
+        btnWeb.style.display = "inline-flex";
+        btnWeb.href = fuente.url_web;
+      } else {
+        btnWeb.style.display = "none";
       }
 
-      return sorted;
-    }
+      if (fuente.url_rss) {
+        btnRss.style.display = "inline-flex";
+        btnRss.href = fuente.url_rss;
+      } else {
+        btnRss.style.display = "none";
+      }
 
-    function render() {
-      const container = document.getElementById("directory-view");
-      const counter = document.getElementById("counter-text");
-      const favCount = document.getElementById("fav-count");
-
-      const totalFavs = appState.records.filter(r => r.favorite).length;
-      favCount.textContent = totalFavs;
-
-      const list = getProcessedRecords();
-      counter.textContent = `Mostrando ${list.length} de ${appState.records.length} registros`;
-
-      if (list.length === 0) {
-        container.innerHTML = `
-          <div class="empty-box animate-in">
-            <p style="font-weight:700; margin-bottom:0.35rem;">No hay registros que coincidan con la búsqueda</p>
-            <p style="font-size:0.84rem;">Cambia los filtros activos o presiona "+ Agregar Medio" para sumar un nuevo perfil.</p>
+      const cuerpoEl = document.getElementById("modalFuenteCuerpo");
+      if (!notasCanal.length) {
+        cuerpoEl.innerHTML = `
+          <div class="empty">
+            <p>Aún no hay notas consolidadas para <strong>${escaparHtml(fuente.nombre)}</strong>.</p>
+            ${fuente.ultimo_error ? `<p style="font-size:0.78rem;">Último estado: ${escaparHtml(fuente.ultimo_error)}</p>` : ""}
           </div>
         `;
+      } else {
+        cuerpoEl.innerHTML = notasCanal.map((n, idx) => {
+          const payload = `${n.titulo || ""}\nFuente: ${fuente.nombre}\nTaxonomía: ${n.taxonomia || ""}\n\n${n.copete || ""}\n\n${n.cuerpo || ""}\n\n${n.url || ""}`;
+          const key = registrarTextoCopia(`modal_${fuente.id}_${idx}`, payload);
+          return `
+            <article class="modal-nota-card">
+              <div class="meta">
+                <span class="badge">${escaparHtml(n.taxonomia || "General")}</span>
+                <span>${escaparHtml(n.fecha || "")}</span>
+              </div>
+              <h4 style="margin:4px 0 6px;">${escaparHtml(n.titulo || "(Sin título)")}</h4>
+              ${n.imagen ? `<img src="${escaparHtml(n.imagen)}" alt="" loading="lazy" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-bottom:8px;" onerror="this.style.display='none'">` : ""}
+              ${n.copete ? `<p style="font-weight:600;color:#1e293b;">${escaparHtml(n.copete)}</p>` : ""}
+              ${n.cuerpo ? `<p style="white-space:pre-line;font-size:0.84rem;">${escaparHtml(n.cuerpo)}</p>` : ""}
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                ${n.url ? `<a class="btn btn-sm btn-primary" href="${escaparHtml(n.url)}" target="_blank" rel="noopener noreferrer">Abrir nota</a>` : ""}
+                <button class="btn btn-sm" type="button" data-copy-key="${escaparHtml(key)}">Copiar contenido</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function cerrarModalFuente() {
+      const modal = document.getElementById("modalFuente");
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    async function cargarDatos() {
+      const avisos = [];
+      let fuentesJson = { sitios: [], taxonomias: [] };
+      let noticiasJson = { notas: [], contenidos_vinculados: [], archivos_detectados: [] };
+
+      try {
+        const resF = await fetch(`./data/monitor_v3_fuentes.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!resF.ok) throw new Error(`HTTP ${resF.status}`);
+        fuentesJson = await resF.json();
+      } catch (e) {
+        avisos.push(`No se pudo cargar data/monitor_v3_fuentes.json (${e.message}).`);
+      }
+
+      try {
+        const resN = await fetch(`./data/monitor_v3_noticias.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!resN.ok) throw new Error(`HTTP ${resN.status}`);
+        noticiasJson = await resN.json();
+      } catch (e) {
+        avisos.push(`No se pudo cargar data/monitor_v3_noticias.json (${e.message}).`);
+      }
+
+      const localOverride = localStorage.getItem(STORAGE_KEY);
+      if (localOverride) {
+        try {
+          const parsed = JSON.parse(localOverride);
+          if (Array.isArray(parsed.sitios) && parsed.sitios.length) {
+            fuentesJson.sitios = parsed.sitios;
+          }
+        } catch (_) {}
+      }
+
+      state.fuentesConfig = fuentesJson;
+      state.noticiasData = noticiasJson;
+
+      if ((noticiasJson.notas || []).length === 0 && avisos.length === 0) {
+        avisos.push("El catálogo está cargado, pero aún no hay notas recolectadas. Ejecuta el workflow en GitHub Actions (Run workflow).");
+      }
+
+      const alertaEl = document.getElementById("alertaSistema");
+      if (avisos.length) {
+        alertaEl.style.display = "block";
+        alertaEl.textContent = avisos.join(" ");
+      } else {
+        alertaEl.style.display = "none";
+      }
+
+      actualizarKPIs();
+      renderFiltrosTaxonomia();
+      renderVista();
+    }
+
+    function actualizarKPIs() {
+      const sitios = state.fuentesConfig.sitios || [];
+      const activas = sitios.filter((s) => s.activo !== false);
+      const rss = activas.filter((s) => s.usar_rss && s.url_rss);
+      const notas = state.noticiasData.notas || [];
+      const vinculados = state.noticiasData.contenidos_vinculados || [];
+      const archivos = state.noticiasData.archivos_detectados || [];
+
+      document.getElementById("kpiNotas").textContent = notas.length;
+      document.getElementById("kpiFuentes").textContent = `${activas.length}/${sitios.length}`;
+      document.getElementById("kpiRss").textContent = rss.length;
+      document.getElementById("kpiVinculados").textContent = vinculados.length;
+      document.getElementById("kpiArchivos").textContent = archivos.length;
+
+      const act = state.noticiasData.actualizado_local || state.fuentesConfig.actualizado || "Sin fecha";
+      document.getElementById("subtituloEstado").textContent =
+        `${activas.length} fuentes activas · ${notas.length} notas · Act: ${act}`;
+    }
+
+    function renderFiltrosTaxonomia() {
+      const cont = document.getElementById("pillsTaxonomia");
+      const taxes = ["Todas", ...(state.fuentesConfig.taxonomias || [
+        "Política y Gestión",
+        "Economía, Finanzas y Producción",
+        "Ciencia, Tecnología y Educación",
+        "Sociedad, Salud y Justicia",
+        "Normativa y Datos Oficiales",
+        "Cultura y Deportes"
+      ])];
+
+      cont.innerHTML = taxes.map((t) =>
+        `<button class="pill ${state.taxonomia === t ? "active" : ""}" data-tax="${escaparHtml(t)}" type="button">${escaparHtml(t)}</button>`
+      ).join("");
+
+      cont.querySelectorAll(".pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.taxonomia = btn.dataset.tax;
+          renderFiltrosTaxonomia();
+          renderVista();
+        });
+      });
+    }
+
+    function filtrarNotas() {
+      const q = state.busqueda.trim().toLowerCase();
+      return (state.noticiasData.notas || []).filter((n) => {
+        const okTax = state.taxonomia === "Todas" || n.taxonomia === state.taxonomia;
+        const okQ = !q || [n.titulo, n.copete, n.cuerpo, n.fuente_nombre, ...(n.etiquetas || [])]
+          .join(" ").toLowerCase().includes(q);
+        return okTax && okQ;
+      });
+    }
+
+    function guardarLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.fuentesConfig));
+    }
+
+    function renderVista() {
+      const cont = document.getElementById("vistaContenido");
+      const barra = document.getElementById("barraFiltros");
+      barra.style.display = ["notas", "vinculados", "taxonomias"].includes(state.tab) ? "flex" : "none";
+
+      if (state.tab === "notas") {
+        const notas = filtrarNotas();
+        if (!notas.length) {
+          cont.innerHTML = `<div class="empty">No hay notas que coincidan con el filtro actual.</div>`;
+          return;
+        }
+        cont.innerHTML = `<div class="grid">${notas.map((n, idx) => {
+          const payload = `${n.titulo || ""}\nFuente: ${n.fuente_nombre || ""}\nTaxonomía: ${n.taxonomia || ""}\n\n${n.copete || ""}\n\n${n.cuerpo || ""}\n\n${n.url || ""}`;
+          const copyKey = registrarTextoCopia(`nota_${idx}`, payload);
+          return `
+            <article class="card">
+              <div>
+                ${n.imagen ? `<img src="${escaparHtml(n.imagen)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
+                <div class="card-body">
+                  <div class="meta">
+                    <button class="source-link" type="button" data-open-fuente="${escaparHtml(n.fuente_id || n.fuente_nombre)}">${escaparHtml(n.fuente_nombre)}</button>
+                    <span>·</span>
+                    <span>${escaparHtml(n.taxonomia)}</span>
+                  </div>
+                  <h3>${escaparHtml(n.titulo)}</h3>
+                  <p>${escaparHtml((n.copete || n.cuerpo || "").slice(0, 220))}${(n.copete || n.cuerpo || "").length > 220 ? "..." : ""}</p>
+                  <div class="tags">${(n.etiquetas || []).map((t) => `<span class="tag">#${escaparHtml(t)}</span>`).join("")}</div>
+                </div>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-sm btn-primary" href="${escaparHtml(n.url)}" target="_blank" rel="noopener noreferrer">Abrir nota</a>
+                <button class="btn btn-sm" type="button" data-open-fuente="${escaparHtml(n.fuente_id || n.fuente_nombre)}">Ver canal</button>
+                <button class="btn btn-sm" type="button" data-copy-key="${escaparHtml(copyKey)}">Copiar contenido</button>
+              </div>
+            </article>
+          `;
+        }).join("")}</div>`;
         return;
       }
 
-      if (appState.view === "cards") {
-        renderCards(container, list);
-      } else {
-        renderTable(container, list);
-      }
-    }
+      if (state.tab === "fuentes") {
+        const sitios = state.fuentesConfig.sitios || [];
+        const cats = ["Todas", ...new Set(sitios.map((s) => s.categoria))];
+        const editItem = state.editIndex !== null ? sitios[state.editIndex] : null;
+        const filtrados = sitios.filter((s) => state.categoria === "Todas" || s.categoria === state.categoria);
 
-    function renderCards(container, list) {
-      const cardsHtml = list.map((item, idx) => {
-        const waLink = getWhatsAppLink(item.phone);
-        const linkLabel = formatLinkButtonLabel(item.url, "Web / Red ↗");
-        const delay = Math.min(idx * 20, 220);
+        cont.innerHTML = `
+          <div class="crud-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong>${editItem ? `Editando fuente: ${escaparHtml(editItem.nombre)}` : "Alta / Gestión de canales RSS y fuentes (CRUD)"}</strong>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary" id="btnExportarJson" type="button">Exportar monitor_v3_fuentes.json</button>
+                <button class="btn btn-sm" id="btnResetLocal" type="button">Restaurar catálogo base</button>
+              </div>
+            </div>
+            <form class="crud-form" id="formSitioCrud">
+              <input type="text" id="crudNombre" placeholder="Nombre de la fuente *" value="${escaparHtml(editItem?.nombre || "")}" required />
+              <select id="crudCategoria">
+                ${["Medios de Comunicación", "Entidades e Instituciones Gubernamentales", "Universidades", "Centros de Investigación"].map((c) =>
+                  `<option value="${escaparHtml(c)}" ${editItem?.categoria === c ? "selected" : ""}>${escaparHtml(c)}</option>`
+                ).join("")}
+              </select>
+              <input type="text" id="crudLocalidad" placeholder="Localidad" value="${escaparHtml(editItem?.localidad || "La Rioja Capital")}" />
+              <input type="url" id="crudWeb" placeholder="URL Web (https://...) *" value="${escaparHtml(editItem?.url_web || "")}" required />
+              <input type="url" id="crudRss" placeholder="URL RSS / Atom (opcional)" value="${escaparHtml(editItem?.url_rss || "")}" />
+              <div style="display:flex;gap:6px;">
+                <button type="submit" class="btn btn-primary">${editItem ? "Guardar cambios" : "Agregar fuente"}</button>
+                ${editItem ? `<button type="button" class="btn" id="btnCancelarEdicion">Cancelar</button>` : ""}
+              </div>
+            </form>
+          </div>
 
-        return `
-          <article class="card animate-in" style="animation-delay:${delay}ms">
-            <div>
-              <div class="card-top">
-                <div>
-                  <span class="badge">${esc(item.category)}</span>
-                  <h3 class="card-name">${esc(item.name)}</h3>
-                  <div class="card-platform">${esc(item.platform)}</div>
+          <div class="filters">
+            ${cats.map((c) =>
+              `<button class="pill ${state.categoria === c ? "active" : ""}" data-cat="${escaparHtml(c)}" type="button">${escaparHtml(c)}</button>`
+            ).join("")}
+          </div>
+
+          <div class="grid">${filtrados.map((s) => {
+            const realIdx = sitios.indexOf(s);
+            return `
+              <article class="card">
+                <div class="card-body">
+                  <div class="meta">
+                    <span class="badge">${escaparHtml(s.categoria)}</span>
+                    <span>${escaparHtml(s.localidad || "La Rioja")}</span>
+                  </div>
+                  <h3>
+                    <button class="source-link" type="button" data-open-fuente="${escaparHtml(s.id)}">${escaparHtml(s.nombre)}</button>
+                  </h3>
+                  <p style="font-size:0.8rem;color:var(--muted);">${escaparHtml(s.subtipo || "")} · ${s.usar_rss ? "RSS + Crawl" : "Crawl HTML"} · ${s.activo !== false ? "Activa" : "Pausada"}</p>
+                  <div class="meta">
+                    <span class="${s.estado_ultima_corrida === "error" ? "status-err" : "status-ok"}">
+                      Estado: ${escaparHtml(s.estado_ultima_corrida || "pendiente")} ${s.http_status ? `(HTTP ${escaparHtml(s.http_status)})` : ""}
+                    </span>
+                    <span>· Notas: ${escaparHtml(s.notas_recolectadas ?? 0)}</span>
+                  </div>
                 </div>
-                <button type="button" class="fav-btn ${item.favorite ? "is-fav" : ""}" onclick="toggleFavorite('${esc(item.id)}')" title="Marcar favorito" aria-label="Favorito">
-                  <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </button>
-              </div>
+                <div class="card-actions">
+                  <button class="btn btn-sm btn-primary" type="button" data-open-fuente="${escaparHtml(s.id)}">Ver noticias</button>
+                  <a class="btn btn-sm" href="${escaparHtml(s.url_web)}" target="_blank" rel="noopener noreferrer">Web</a>
+                  ${s.url_rss ? `<a class="btn btn-sm" href="${escaparHtml(s.url_rss)}" target="_blank" rel="noopener noreferrer">RSS</a>` : ""}
+                  <button class="btn btn-sm" type="button" data-edit-idx="${realIdx}">Editar</button>
+                  <button class="btn btn-sm" type="button" data-toggle-idx="${realIdx}">${s.activo !== false ? "Pausar" : "Activar"}</button>
+                  <button class="btn btn-sm" type="button" data-del-idx="${realIdx}">Eliminar</button>
+                </div>
+              </article>
+            `;
+          }).join("")}</div>
+        `;
 
-              <div class="card-body" style="margin-top:0.75rem;">
-                ${item.phone ? `<div class="meta-line"><span><strong>Contacto:</strong> ${esc(item.phone)}</span></div>` : ""}
-                ${item.address ? `<div class="meta-line"><span><strong>Dirección:</strong> ${esc(item.address)}</span></div>` : ""}
-                ${item.rate ? `<div class="meta-line"><span><strong>Tarifa / Pauta:</strong> ${esc(item.rate)}</span></div>` : ""}
-                <div class="card-staff">${esc(item.focus)}</div>
+        cont.querySelectorAll("[data-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.categoria = btn.dataset.cat;
+            renderVista();
+          });
+        });
+
+        cont.querySelectorAll("[data-edit-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.editIndex = Number(btn.dataset.editIdx);
+            renderVista();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+
+        cont.querySelectorAll("[data-toggle-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.toggleIdx);
+            state.fuentesConfig.sitios[idx].activo = !(state.fuentesConfig.sitios[idx].activo !== false);
+            guardarLocal();
+            actualizarKPIs();
+            renderVista();
+          });
+        });
+
+        cont.querySelectorAll("[data-del-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.delIdx);
+            state.fuentesConfig.sitios.splice(idx, 1);
+            if (state.editIndex === idx) state.editIndex = null;
+            guardarLocal();
+            actualizarKPIs();
+            renderVista();
+          });
+        });
+
+        document.getElementById("formSitioCrud").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById("crudNombre").value.trim();
+          const categoria = document.getElementById("crudCategoria").value;
+          const localidad = document.getElementById("crudLocalidad").value.trim() || "La Rioja Capital";
+          const url_web = document.getElementById("crudWeb").value.trim();
+          const url_rss = document.getElementById("crudRss").value.trim();
+
+          if (state.editIndex !== null && state.fuentesConfig.sitios[state.editIndex]) {
+            const actual = state.fuentesConfig.sitios[state.editIndex];
+            state.fuentesConfig.sitios[state.editIndex] = {
+              ...actual,
+              nombre,
+              categoria,
+              localidad,
+              url_web,
+              url_rss,
+              usar_rss: Boolean(url_rss),
+              tema_por_defecto: ""
+            };
+            state.editIndex = null;
+            mostrarToast("Fuente actualizada");
+          } else {
+            state.fuentesConfig.sitios.unshift({
+              id: `lr-custom-${Date.now().toString(36)}`,
+              nombre,
+              categoria,
+              subtipo: "Fuente personalizada",
+              localidad,
+              url_web,
+              url_rss,
+              usar_rss: Boolean(url_rss),
+              crawl_profundidad: 3,
+              tema_por_defecto: "",
+              activo: true
+            });
+            mostrarToast("Fuente agregada");
+          }
+          guardarLocal();
+          actualizarKPIs();
+          renderVista();
+        });
+
+        const btnCancel = document.getElementById("btnCancelarEdicion");
+        if (btnCancel) {
+          btnCancel.addEventListener("click", () => {
+            state.editIndex = null;
+            renderVista();
+          });
+        }
+
+        document.getElementById("btnExportarJson").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state.fuentesConfig, null, 2)], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "monitor_v3_fuentes.json";
+          a.click();
+          mostrarToast("JSON exportado");
+        });
+
+        document.getElementById("btnResetLocal").addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEY);
+          state.editIndex = null;
+          cargarDatos();
+          mostrarToast("Catálogo restaurado");
+        });
+        return;
+      }
+
+      if (state.tab === "vinculados") {
+        const lista = (state.noticiasData.contenidos_vinculados || []).filter(
+          (v) => state.taxonomia === "Todas" || v.taxonomia === state.taxonomia
+        );
+        if (!lista.length) {
+          cont.innerHTML = `<div class="empty">Aún no hay contenidos vinculados generados para esta selección.</div>`;
+          return;
+        }
+        cont.innerHTML = `<div class="grid">${lista.map((v, idx) => {
+          const copyKey = registrarTextoCopia(`vinc_${idx}`, `${v.titulo_original || ""}\n\n${v.cuerpo_original || ""}`);
+          return `
+            <article class="card">
+              <div class="card-body">
+                <div class="meta"><span class="badge">${escaparHtml(v.taxonomia)}</span><span>${escaparHtml(v.total_notas)} notas cruzadas</span></div>
+                <h3>${escaparHtml(v.titulo_original)}</h3>
+                <p>${escaparHtml(v.copete)}</p>
+                <p style="white-space:pre-line;font-size:0.82rem;">${escaparHtml(v.cuerpo_original)}</p>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-primary" type="button" data-copy-key="${escaparHtml(copyKey)}">Copiar síntesis</button>
+              </div>
+            </article>
+          `;
+        }).join("")}</div>`;
+        return;
+      }
+
+      if (state.tab === "taxonomias") {
+        const notas = state.noticiasData.notas || [];
+        const taxes = state.fuentesConfig.taxonomias || [];
+        const tagCounts = {};
+        notas.forEach((n) => (n.etiquetas || []).forEach((t) => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+        const topTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 30);
+
+        cont.innerHTML = `
+          <div class="grid" style="margin-bottom:16px;">
+            ${taxes.map((t) => {
+              const count = notas.filter((n) => n.taxonomia === t).length;
+              return `
+                <div class="card" style="cursor:pointer;" data-jump-tax="${escaparHtml(t)}">
+                  <div class="card-body">
+                    <h3>${escaparHtml(t)}</h3>
+                    <p>${count} notas clasificadas</p>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h3>Etiquetas destacadas del día</h3>
+              <div class="tags">
+                ${topTags.length ? topTags.map(([tag, c]) =>
+                  `<button class="pill" type="button" data-jump-tag="${escaparHtml(tag)}">#${escaparHtml(tag)} (${c})</button>`
+                ).join("") : "<span style='color:var(--muted);font-size:0.84rem;'>Sin etiquetas recolectadas aún.</span>"}
               </div>
             </div>
-
-            <div class="card-actions">
-              ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
-              ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(linkLabel)}</a>` : ""}
-              <button type="button" class="btn-sm" onclick="openEditModal('${esc(item.id)}')" title="Editar">Editar</button>
-              <button type="button" class="btn-sm" onclick="removeRecord('${esc(item.id)}')" title="Eliminar">✕</button>
-            </div>
-          </article>
+          </div>
         `;
-      }).join("");
 
-      container.innerHTML = `<div class="cards-grid">${cardsHtml}</div>`;
-    }
-
-    function renderTable(container, list) {
-      const rowsHtml = list.map(item => {
-        const waLink = getWhatsAppLink(item.phone);
-        const linkLabel = formatLinkButtonLabel(item.url, "Web ↗");
-        return `
-          <tr>
-            <td>
-              <button type="button" class="fav-btn ${item.favorite ? "is-fav" : ""}" onclick="toggleFavorite('${esc(item.id)}')" title="Favorito">
-                <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              </button>
-            </td>
-            <td><strong>${esc(item.name)}</strong></td>
-            <td><span class="badge">${esc(item.category)}</span></td>
-            <td>${esc(item.platform)}</td>
-            <td>
-              <div>${esc(item.phone || "—")}</div>
-              <div style="font-size:0.75rem;color:var(--text-secondary);">${esc(item.address || "")}</div>
-            </td>
-            <td>${esc(item.rate || "—")}</td>
-            <td style="max-width:260px;">${esc(item.focus)}</td>
-            <td>
-              ${item.url ? `<a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(linkLabel)}</a>` : "—"}
-            </td>
-            <td>
-              <div class="table-actions">
-                ${waLink ? `<a class="btn btn-sm btn-primary" href="${waLink}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : ""}
-                <button type="button" class="btn-sm" onclick="openEditModal('${esc(item.id)}')" title="Editar">Editar</button>
-                <button type="button" class="btn-sm" onclick="removeRecord('${esc(item.id)}')" title="Eliminar">✕</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      container.innerHTML = `
-        <div class="table-container animate-in">
-          <table>
-            <thead>
-              <tr>
-                <th>Fav</th>
-                <th class="sortable" onclick="toggleHeaderSort('name')">Nombre ⇅</th>
-                <th class="sortable" onclick="toggleHeaderSort('cat')">Categoría ⇅</th>
-                <th>Plataforma / Frecuencia</th>
-                <th>Contacto / Dirección</th>
-                <th>Tarifa / Pauta</th>
-                <th>Enfoque / Staff</th>
-                <th>Web / Red</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function toggleHeaderSort(field) {
-      if (field === "name") {
-        appState.sort = appState.sort === "name-asc" ? "name-desc" : "name-asc";
-      } else {
-        appState.sort = appState.sort === "cat-asc" ? "cat-desc" : "cat-asc";
-      }
-      document.getElementById("sort-select").value = appState.sort;
-      render();
-    }
-
-    /* ==========================================================================
-       4. CRUD Y FAVORITOS
-       ========================================================================== */
-    function toggleFavorite(id) {
-      const idx = appState.records.findIndex(r => String(r.id) === String(id));
-      if (idx === -1) return;
-      appState.records[idx].favorite = !appState.records[idx].favorite;
-      saveRecords();
-      render();
-      showToast(appState.records[idx].favorite ? "Añadido a favoritos" : "Quitado de favoritos");
-    }
-
-    function removeRecord(id) {
-      const target = appState.records.find(r => String(r.id) === String(id));
-      if (!target) return;
-      if (!confirm(`¿Eliminar "${target.name}" del directorio?`)) return;
-      appState.records = appState.records.filter(r => String(r.id) !== String(id));
-      saveRecords();
-      render();
-      showToast("Registro eliminado");
-    }
-
-    const modal = document.getElementById("crud-modal");
-    const form = document.getElementById("media-form");
-
-    function openAddModal() {
-      document.getElementById("modal-heading").textContent = "Agregar Nuevo Medio o Perfil";
-      form.reset();
-      document.getElementById("f-id").value = "";
-      modal.classList.add("open");
-      document.getElementById("f-name").focus();
-    }
-
-    function openEditModal(id) {
-      const item = appState.records.find(r => String(r.id) === String(id));
-      if (!item) return;
-      document.getElementById("modal-heading").textContent = "Editar Medio o Perfil";
-      document.getElementById("f-id").value = item.id;
-      document.getElementById("f-name").value = item.name || "";
-      document.getElementById("f-category").value = item.category || "Portal Digital";
-      document.getElementById("f-platform").value = item.platform || "";
-      document.getElementById("f-phone").value = item.phone || "";
-      document.getElementById("f-address").value = item.address || "";
-      document.getElementById("f-rate").value = item.rate || "";
-      document.getElementById("f-url").value = item.url || "";
-      document.getElementById("f-focus").value = item.focus || "";
-      modal.classList.add("open");
-    }
-
-    function closeModal() {
-      modal.classList.remove("open");
-    }
-
-    form.addEventListener("submit", e => {
-      e.preventDefault();
-      const id = document.getElementById("f-id").value;
-      const entry = {
-        name: document.getElementById("f-name").value.trim(),
-        category: document.getElementById("f-category").value,
-        platform: document.getElementById("f-platform").value.trim(),
-        phone: document.getElementById("f-phone").value.trim(),
-        address: document.getElementById("f-address").value.trim(),
-        rate: document.getElementById("f-rate").value.trim(),
-        url: document.getElementById("f-url").value.trim(),
-        focus: document.getElementById("f-focus").value.trim()
-      };
-
-      if (!entry.name || !entry.platform || !entry.focus) return;
-
-      if (id) {
-        const idx = appState.records.findIndex(r => String(r.id) === String(id));
-        if (idx !== -1) {
-          appState.records[idx] = { ...appState.records[idx], ...entry };
-          showToast("Registro actualizado");
-        }
-      } else {
-        appState.records.unshift({
-          id: "perif-" + Date.now(),
-          ...entry,
-          favorite: false
+        cont.querySelectorAll("[data-jump-tax]").forEach((el) => {
+          el.addEventListener("click", () => {
+            state.taxonomia = el.dataset.jumpTax;
+            state.tab = "notas";
+            actualizarTabs();
+            renderFiltrosTaxonomia();
+            renderVista();
+          });
         });
-        showToast("Nuevo medio registrado");
-      }
 
-      saveRecords();
-      closeModal();
-      render();
-    });
-
-    /* ==========================================================================
-       5. IMPORTACIÓN / EXPORTACIÓN JSON Y CSV
-       ========================================================================== */
-    function triggerDownload(content, filename, mimeType) {
-      const blob = new Blob([content], { type: mimeType });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    }
-
-    document.getElementById("btn-export-json").addEventListener("click", () => {
-      triggerDownload(JSON.stringify(appState.records, null, 2), "periferias-chepes.json", "application/json;charset=utf-8");
-      showToast("Archivo JSON descargado");
-    });
-
-    document.getElementById("btn-export-csv").addEventListener("click", () => {
-      const cols = ["id", "name", "category", "platform", "phone", "address", "rate", "url", "focus", "favorite"];
-      const escapeCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const csvLines = [
-        cols.join(","),
-        ...appState.records.map(rec => cols.map(c => escapeCsv(rec[c])).join(","))
-      ];
-      triggerDownload("\uFEFF" + csvLines.join("\n"), "periferias-chepes.csv", "text/csv;charset=utf-8");
-      showToast("Archivo CSV descargado");
-    });
-
-    const fileInput = document.getElementById("file-input");
-    document.getElementById("btn-import").addEventListener("click", () => fileInput.click());
-
-    fileInput.addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const rawText = ev.target.result;
-          let rows = [];
-          if (file.name.toLowerCase().endsWith(".json")) {
-            const parsed = JSON.parse(rawText);
-            if (!Array.isArray(parsed)) throw new Error("JSON inválido");
-            rows = parsed;
-          } else {
-            rows = parseCsvContent(rawText);
-          }
-
-          if (!rows.length) {
-            showToast("El archivo está vacío o tiene formato inválido");
-            return;
-          }
-
-          appState.records = rows.map((r, i) => ({
-            id: String(r.id ?? `imp-${Date.now()}-${i}`),
-            name: String(r.name || r.nombre || "Sin nombre").trim(),
-            category: String(r.category || r.categoria || "Portal Digital").trim(),
-            platform: String(r.platform || r.plataforma || "").trim(),
-            phone: String(r.phone || r.telefono || "").trim(),
-            address: String(r.address || r.direccion || "").trim(),
-            rate: String(r.rate || r.tarifa || "").trim(),
-            url: String(r.url || r.enlace || "").trim(),
-            focus: String(r.focus || r.enfoque || "").trim(),
-            favorite: r.favorite === true || String(r.favorite).toLowerCase() === "true"
-          }));
-
-          saveRecords();
-          render();
-          showToast(`Se cargaron ${appState.records.length} registros`);
-        } catch {
-          showToast("No se pudo procesar el archivo importado");
-        } finally {
-          fileInput.value = "";
-        }
-      };
-      reader.readAsText(file, "UTF-8");
-    });
-
-    function parseCsvContent(text) {
-      const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim());
-      if (lines.length < 2) return [];
-      const parseLine = line => {
-        const out = [];
-        let buf = "", quoted = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') {
-            if (quoted && line[i + 1] === '"') { buf += '"'; i++; }
-            else { quoted = !quoted; }
-          } else if (ch === "," && !quoted) {
-            out.push(buf); buf = "";
-          } else {
-            buf += ch;
-          }
-        }
-        out.push(buf);
-        return out;
-      };
-      const headers = parseLine(lines[0]).map(h => h.trim().toLowerCase());
-      return lines.slice(1).map(l => {
-        const vals = parseLine(l);
-        const obj = {};
-        headers.forEach((h, idx) => { obj[h] = vals[idx] ?? ""; });
-        return obj;
-      });
-    }
-
-    document.getElementById("btn-restore").addEventListener("click", () => {
-      if (!confirm("¿Restaurar los datos iniciales de medios de Chepes?")) return;
-      appState.records = structuredClone(DEFAULT_RECORDS);
-      saveRecords();
-      render();
-      showToast("Directorio inicial restaurado");
-    });
-
-    /* ==========================================================================
-       6. TEMA CLARO / OSCURO Y EVENTOS DE NAVEGACIÓN
-       ========================================================================== */
-    function setTheme(theme) {
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem(THEME_KEY, theme);
-      const label = document.getElementById("theme-label");
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (theme === "dark") {
-        label.textContent = "◐ Modo Claro";
-        metaTheme.setAttribute("content", "#111111");
-      } else {
-        label.textContent = "◐ Modo Oscuro";
-        metaTheme.setAttribute("content", "#f4f4f5");
-      }
-    }
-
-    document.getElementById("btn-theme").addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      setTheme(cur === "dark" ? "light" : "dark");
-    });
-
-    document.getElementById("search-input").addEventListener("input", e => {
-      appState.search = e.target.value;
-      render();
-    });
-
-    document.getElementById("sort-select").addEventListener("change", e => {
-      appState.sort = e.target.value;
-      render();
-    });
-
-    document.getElementById("btn-fav-filter").addEventListener("click", e => {
-      appState.onlyFavs = !appState.onlyFavs;
-      e.currentTarget.classList.toggle("btn-primary", appState.onlyFavs);
-      e.currentTarget.setAttribute("aria-pressed", String(appState.onlyFavs));
-      render();
-    });
-
-    document.getElementById("category-pills").addEventListener("click", e => {
-      const btn = e.target.closest(".pill-btn");
-      if (!btn) return;
-      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      appState.categoryTab = btn.dataset.cat;
-      render();
-    });
-
-    document.getElementById("btn-view-cards").addEventListener("click", e => {
-      appState.view = "cards";
-      e.currentTarget.classList.add("active");
-      document.getElementById("btn-view-table").classList.remove("active");
-      render();
-    });
-
-    document.getElementById("btn-view-table").addEventListener("click", e => {
-      appState.view = "table";
-      e.currentTarget.classList.add("active");
-      document.getElementById("btn-view-cards").classList.remove("active");
-      render();
-    });
-
-    document.getElementById("btn-add").addEventListener("click", openAddModal);
-    document.getElementById("btn-close-modal").addEventListener("click", closeModal);
-    document.getElementById("btn-cancel-modal").addEventListener("click", closeModal);
-    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-
-    /* ==========================================================================
-       7. REGISTRO DEL SERVICE WORKER E INSTALACIÓN PWA
-       ========================================================================== */
-    function initPWA() {
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        cont.querySelectorAll("[data-jump-tag]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const tag = el.dataset.jumpTag;
+            state.busqueda = tag;
+            document.getElementById("inputBusqueda").value = tag;
+            state.tab = "notas";
+            actualizarTabs();
+            renderVista();
+          });
         });
       }
+    }
 
-      let installPromptEvent;
-      const btnInstall = document.getElementById("btn-install");
-      window.addEventListener("beforeinstallprompt", e => {
-        e.preventDefault();
-        installPromptEvent = e;
-        btnInstall.style.display = "inline-flex";
-      });
-
-      btnInstall.addEventListener("click", async () => {
-        if (!installPromptEvent) return;
-        installPromptEvent.prompt();
-        const choice = await installPromptEvent.userChoice;
-        if (choice.outcome === "accepted") btnInstall.style.display = "none";
-        installPromptEvent = null;
+    function actualizarTabs() {
+      document.querySelectorAll(".tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.tab === state.tab);
       });
     }
 
-    /* ==========================================================================
-       8. INICIALIZACIÓN
-       ========================================================================== */
-    (function bootstrap() {
-      const storedTheme = localStorage.getItem(THEME_KEY) || "dark";
-      setTheme(storedTheme);
-      loadRecords();
-      render();
-      initPWA();
-    })();
+    document.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-open-fuente]");
+      if (openBtn) {
+        abrirModalFuente(openBtn.dataset.openFuente);
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy-key]");
+      if (copyBtn) {
+        const texto = copyRegistry.get(copyBtn.dataset.copyKey) || "";
+        copiarTexto(texto, "Contenido");
+      }
+    });
+
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        state.tab = t.dataset.tab;
+        actualizarTabs();
+        renderVista();
+      });
+    });
+
+    document.getElementById("inputBusqueda").addEventListener("input", (e) => {
+      state.busqueda = e.target.value;
+      renderVista();
+    });
+
+    document.getElementById("btnRecargar").addEventListener("click", cargarDatos);
+    document.getElementById("btnCerrarModal").addEventListener("click", cerrarModalFuente);
+    document.getElementById("modalFuente").addEventListener("click", (e) => {
+      if (e.target.id === "modalFuente") cerrarModalFuente();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") cerrarModalFuente();
+    });
+
+    cargarDatos();
   </script>
 </body>
 </html>
+
