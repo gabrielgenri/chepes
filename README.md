@@ -1,3 +1,6 @@
+chepes
+Arquitectura, crawl completo y síntesis cross-canal (RSSv3 - Arquitectura, Crawl Completo y Síntesis Cross-Canal): extracción de título, copete, imagen y crawl del cuerpo completo de cada noticia mediante scripts/fetch_and_classify.py (beautifulsoup4)
+
 # MonitorV3.2 · La Rioja
 
 Recolector y visor web de noticias y documentos de fuentes riojanas. Esta carpeta corresponde a la versión incluida en `monitor-v3.2-larioja-v2.zip`.
